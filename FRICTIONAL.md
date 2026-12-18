@@ -31,3 +31,19 @@
 **What I understand now / still do not understand:** Checking one assumption changed the data from stand-in answers to real ones. Still open: whether my OpenAI key and credits still work, and whether the pre-fix commit runs cleanly today.
 
 **Evidence, commit, and next step:** Email to Prof. Brown at 14:55 and his reply. Entry 1 is commit fc84cb3. Next: check the OpenAI key and credits in RideReady's folder, without printing the key.
+
+## Entry 3 — 2026-12-18 15:43 EST
+
+**Date:** 2026-12-18, written the same day.
+
+**What I tried and expected:** I wanted to rerun my original RideReady failure (a Ford F-150 question matching a Toyota Camry chunk at 0.547) on the pre-fix commit 42bb7b3, so T1 rests on a logged number. I expected to find the original question in my notes.
+
+**What happened / what I found difficult or checked:** The 0.547 was never logged; my Week 1 FACTCHECK already marks it "author-supplied, unverified", and no file holds the exact question. I also found my Week 1 narration said retrieval scored the question against "all five manuals". RideReady's git log shows the five manuals were added Aug 4 (6f6f27f), a week after the fix (5d6e68e, Jul 28), so at the time only 3 Camry chunks existed. My Nov project-film brief already had the correct version; the Week 1 line was wrong. I was worried saying "not logged" would look like I made the number up. I decided a logged rerun protects the claim better than repeating an unlogged number.
+
+**What I did next:** Wrote recording/record_prefix_retrieval.py. It runs inside RideReady's pre-fix folder with RideReady's own .env, refuses to run on any commit except 42bb7b3, and saves scores, vehicle, section and page (no manual text). Three F-150 questions are reconstructions, labeled as such; three controls are copied from RideReady's own test loop. Result: the index holds 3 chunks, all 2023 Toyota Camry. The F-150 questions scored 0.557, 0.663 and 0.545 against Camry pages 312, 532 and 528, all above the 0.25 floor. The controls scored 0.655, 0.741 and 0.597.
+
+**What Claude or another person contributed:** Claude found the "all five manuals" mismatch by comparing my Week 1 files with the git log, and wrote the recording script with the commit check. I decided to report the July value as an unlogged observation and the rerun as the measured result.
+
+**What I understand now / still do not understand:** Naming a different vehicle only lowered similarity by about 0.08 to 0.10 compared with the controls, so similarity alone cannot separate an F-150 question from a Camry page. This is the case Veracite's vehicle check exists for. Still open: these are 3 reconstructed questions, not the original one, and one embedding model.
+
+**Evidence, commit, and next step:** data/recorded/t1_prefix_retrieval.json and its .stdout.txt; recording/record_prefix_retrieval.py. Next: record full RideReady traces (questions, retrieved chunks, answers) for the checker.

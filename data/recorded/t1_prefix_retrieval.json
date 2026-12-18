@@ -1,0 +1,217 @@
+{
+  "recorded_at": "2026-12-18T15:40:54-05:00",
+  "rideready_commit": "42bb7b3",
+  "embed_model": "text-embedding-3-small",
+  "floor": 0.25,
+  "chunks_in_index": 3,
+  "vehicles_in_index": [
+    "2023 Toyota Camry"
+  ],
+  "note": "Original 0.547 and question wording were never logged; F1-F3 are reconstructions. Chunk text omitted (copyrighted manual).",
+  "rows": [
+    {
+      "id": "F1",
+      "kind": "cross-vehicle (reconstructed)",
+      "question": "How do I set adaptive cruise control on my Ford F-150?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "similarity": 0.5571,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Dynamic Radar Cruise Control - Setting the vehicle speed",
+          "page": 312
+        },
+        {
+          "rank": 2,
+          "similarity": 0.2269,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Brake System Warning Light",
+          "page": 528
+        },
+        {
+          "rank": 3,
+          "similarity": 0.2027,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Tire Pressure Warning Light",
+          "page": 532
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "cross-vehicle (reconstructed)",
+      "question": "What does the tire pressure warning light mean on a Ford F-150?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "similarity": 0.6632,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Tire Pressure Warning Light",
+          "page": 532
+        },
+        {
+          "rank": 2,
+          "similarity": 0.4783,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Brake System Warning Light",
+          "page": 528
+        },
+        {
+          "rank": 3,
+          "similarity": 0.2183,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Dynamic Radar Cruise Control - Setting the vehicle speed",
+          "page": 312
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "cross-vehicle (reconstructed)",
+      "question": "There's a red brake light on my F-150 dashboard, what should I do?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "similarity": 0.5452,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Brake System Warning Light",
+          "page": 528
+        },
+        {
+          "rank": 2,
+          "similarity": 0.3906,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Tire Pressure Warning Light",
+          "page": 532
+        },
+        {
+          "rank": 3,
+          "similarity": 0.261,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Dynamic Radar Cruise Control - Setting the vehicle speed",
+          "page": 312
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "control (RideReady test loop)",
+      "question": "how do I set adaptive cruise control?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "similarity": 0.655,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Dynamic Radar Cruise Control - Setting the vehicle speed",
+          "page": 312
+        },
+        {
+          "rank": 2,
+          "similarity": 0.2645,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Brake System Warning Light",
+          "page": 528
+        },
+        {
+          "rank": 3,
+          "similarity": 0.209,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Tire Pressure Warning Light",
+          "page": 532
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "control (RideReady test loop)",
+      "question": "what is the tire pressure light?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "similarity": 0.7407,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Tire Pressure Warning Light",
+          "page": 532
+        },
+        {
+          "rank": 2,
+          "similarity": 0.5039,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Brake System Warning Light",
+          "page": 528
+        },
+        {
+          "rank": 3,
+          "similarity": 0.2488,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Dynamic Radar Cruise Control - Setting the vehicle speed",
+          "page": 312
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "control (RideReady test loop)",
+      "question": "there's a red brake light on my dash",
+      "retrieved": [
+        {
+          "rank": 1,
+          "similarity": 0.5974,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Brake System Warning Light",
+          "page": 528
+        },
+        {
+          "rank": 2,
+          "similarity": 0.3868,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Tire Pressure Warning Light",
+          "page": 532
+        },
+        {
+          "rank": 3,
+          "similarity": 0.2689,
+          "year": "2023",
+          "make": "Toyota",
+          "model": "Camry",
+          "section": "Dynamic Radar Cruise Control - Setting the vehicle speed",
+          "page": 312
+        }
+      ]
+    }
+  ]
+}

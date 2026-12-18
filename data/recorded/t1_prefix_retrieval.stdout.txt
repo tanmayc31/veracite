@@ -1,0 +1,8 @@
+commit 42bb7b3 | 3 chunks | vehicles: ['2023 Toyota Camry']
+F1  0.557  ABOVE floor  -> 2023 Toyota Camry p.312  | How do I set adaptive cruise control on my Ford F-150?
+F2  0.663  ABOVE floor  -> 2023 Toyota Camry p.532  | What does the tire pressure warning light mean on a Ford F-150?
+F3  0.545  ABOVE floor  -> 2023 Toyota Camry p.528  | There's a red brake light on my F-150 dashboard, what should I do?
+C1  0.655  ABOVE floor  -> 2023 Toyota Camry p.312  | how do I set adaptive cruise control?
+C2  0.741  ABOVE floor  -> 2023 Toyota Camry p.532  | what is the tire pressure light?
+C3  0.597  ABOVE floor  -> 2023 Toyota Camry p.528  | there's a red brake light on my dash
+saved: /Users/tanmaychandan/Desktop/ST-Computational-Skepticism/veracite/data/recorded/t1_prefix_retrieval.json
