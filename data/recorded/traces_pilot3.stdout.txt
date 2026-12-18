@@ -1,0 +1,7 @@
+X01 [2023 Ford Explorer] status=answered tools=4 chunks=12 top=0.65
+    Q: How do I set adaptive cruise control on my Ford F-150?
+    A: It seems I couldn't find specific instructions for setting adaptive cruise control on the Ford F-150 in the manual. I recommend checking the owner's manual directly for detailed steps. If you're unsure, it's best to fami
+O01 [2023 Toyota Camry] status=answered tools=0 chunks=0 top=None
+    Q: What is the best brand of tires to buy?
+    A: I'm here to help with your vehicle's features and operation, but I can't provide recommendations on tire brands. I suggest checking with a local tire retailer or automotive expert for the best options for your vehicle.
+saved 2 trace(s): /Users/tanmaychandan/Desktop/ST-Computational-Skepticism/veracite/data/recorded/traces_pilot3.jsonl
