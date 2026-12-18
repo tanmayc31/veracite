@@ -15,3 +15,19 @@
 **What I understand now / still do not understand:** Veracite checks traces, so it does not need RideReady running at all; only the trace format matters. Still open: whether answers from claude -p fail the same ways RideReady's gpt-4o-mini answers did, and whether keyword retrieval reproduces the cross-vehicle failures without OpenAI embeddings.
 
 **Evidence, commit, and next step:** Index check output (7,491 chunks, fields listed above). Earlier today I committed the Nov 24 project film to my course repo (ea4f7c6). Next: trace format and the no-model checks (citation resolver, vehicle check) with tests T1–T3.
+
+## Entry 2 — 2026-12-18 15:04 EST
+
+**Date:** 2026-12-18, written the same day.
+
+**What I tried and expected:** Entry 1 assumed the no-key rule meant I could not run RideReady at all. Rather than build the whole project on that assumption, I checked it. At 14:55 I emailed Prof. Brown asking whether I could run RideReady in its own folder with my own OpenAI key, kept out of the Veracite repo, just to record real traces. I expected a no, so I had already planned the claude -p fallback.
+
+**What happened / what I found difficult or checked:** He replied the same afternoon: "Yes, you can do that." So the rule is about keys in the project I submit, not about the app my data comes from.
+
+**What I did next:** Switched back to real data. Traces come from RideReady itself (real gpt-4o-mini answers, real retrieval, real similarity scores), and T1 will be rerun on the pre-fix commit 42bb7b3 instead of reconstructed. What stays the same: my OpenAI key lives only in RideReady's own .env, never in this repo or its history; Veracite's judge is still claude -p; Veracite's tests still run with no model, from recorded traces. I left entry 1 unchanged because it is an accurate record of what I knew at the time.
+
+**What Claude or another person contributed:** Prof. Brown answered the rule question. Claude suggested asking him, drafted the email, and suggested including the fallback plan so he could answer in one line. I sent it from my own account.
+
+**What I understand now / still do not understand:** Checking one assumption changed the data from stand-in answers to real ones. Still open: whether my OpenAI key and credits still work, and whether the pre-fix commit runs cleanly today.
+
+**Evidence, commit, and next step:** Email to Prof. Brown at 14:55 and his reply. Entry 1 is commit fc84cb3. Next: check the OpenAI key and credits in RideReady's folder, without printing the key.
