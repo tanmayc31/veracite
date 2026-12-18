@@ -14,3 +14,7 @@ venv/
 .pytest_cache/
 # mac
 .DS_Store
+# python build junk
+*.egg-info/
+build/
+dist/
