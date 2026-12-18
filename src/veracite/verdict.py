@@ -57,6 +57,8 @@ class ClaimVerdict:
     quote_found: bool = False
     judge_source: str = ""
     found_elsewhere_page: str | None = None
+    elsewhere_quote: str = ""
+    elsewhere_reason: str = ""
     verdict: str = ""
     failure_type: str | None = None
     notes: list = field(default_factory=list)
@@ -65,12 +67,28 @@ class ClaimVerdict:
         return asdict(self)
 
 
+def _merge(a: str, b: str, min_overlap: int = 20) -> str | None:
+    """Join a and b if the end of a repeats the start of b (RideReady chunks overlap)."""
+    for k in range(min(len(a), len(b)), min_overlap - 1, -1):
+        if a.endswith(b[:k]):
+            return a + b[k:]
+    return None
+
+
 def _passage(chunks: list[dict]) -> str:
-    seen, parts = set(), []
+    """One passage per page. Overlapping chunks are merged so a sentence that
+    crosses a chunk seam stays whole (dev review: N06-c2's quote crossed one)."""
+    parts: list[str] = []
     for c in chunks:
         t = (c.get("text") or "").strip()
-        if t and t not in seen:
-            seen.add(t)
+        if not t or any(t in p for p in parts):
+            continue
+        for i, p in enumerate(parts):
+            m = _merge(p, t) or _merge(t, p)  # retrieval order is by similarity, not page order
+            if m:
+                parts[i] = m
+                break
+        else:
             parts.append(t)
     return "\n---\n".join(parts)
 
@@ -162,6 +180,7 @@ def _search_elsewhere(claim, subject, retrieved, cited, judge, v) -> str | None:
             v.notes.append(f"could not check p.{p}: {type(e).__name__}")
             continue
         if r.label == "supported" and r.quote_found:
+            v.elsewhere_quote, v.elsewhere_reason = r.quote, r.reason
             return p
     return None
 

@@ -237,7 +237,8 @@ def render(r: dict, width: int = 120) -> str:
     if r.get("judge_quote"):
         head.append(f"judge quote: \"{r['judge_quote']}\" ({'found' if r['quote_found'] else 'NOT found'} in passage)")
     if r.get("found_elsewhere_page"):
-        head.append(f"supported instead on p.{r['found_elsewhere_page']}")
+        head.append(f"supported instead on p.{r['found_elsewhere_page']}"
+                    + (f": \"{r['elsewhere_quote']}\"" if r.get('elsewhere_quote') else ""))
     for n in r.get("notes") or []:
         head.append(f"note: {n}")
     left = textwrap.wrap(r["claim"], col) or [""]

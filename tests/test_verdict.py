@@ -105,3 +105,19 @@ def test_missing_metadata_is_unknown_vehicle_never_supported():
     t = trace("Answer: Front is 35 psi.\nSource: Specifications, Owner's Manual p. 588.", [bare])
     v = check_claim(claim("Front is 35 psi."), t, FakeJudge({"588": "supported"}))
     assert v.verdict == "unknown_vehicle"
+
+
+def test_overlapping_chunks_of_one_page_merge_so_a_quote_can_span_the_seam():
+    # Dev review: N06-c2's supporting quote on p.618 crossed a chunk seam.
+    from veracite.verdict import _passage
+    a = {"text": "Check the tire pressure and adjust the pressure to the specified level. The label is on the driver si"}
+    b = {"text": "adjust the pressure to the specified level. The label is on the driver side doorjamb. Calibrate after."}
+    merged = _passage([b, a])  # retrieval order is by similarity, not page order
+    assert "and adjust the pressure to the specified level. The label is on the driver side doorjamb." in merged
+    assert "---" not in merged
+
+
+def test_found_elsewhere_keeps_the_judges_quote_and_reason():
+    t = trace("Answer: Front is 33 psi.\nSource: Specifications, Owner's Manual p. 588.", [P588, P586])
+    v = check_claim(claim("Front is 33 psi."), t, FakeJudge({"588": "not_supported", "586": "supported"}))
+    assert v.found_elsewhere_page == "586" and v.elsewhere_quote and v.elsewhere_reason == "fake"
