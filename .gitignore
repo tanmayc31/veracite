@@ -1,0 +1,16 @@
+# secrets: never commit
+.env
+.env.*
+*.key
+# RideReady manual index and PDFs: copyrighted, stays local
+data/private/
+*.pkl
+*.pdf
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# mac
+.DS_Store
