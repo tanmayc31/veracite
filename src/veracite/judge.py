@@ -24,7 +24,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"  # v2: partial narrowed; contradiction or added fact -> not_supported (dev review, N06-c4)
 LABELS = {"supported", "partial", "not_supported"}
 
 PROMPT = """You check one claim from a car-manual assistant against the manual passage it cites.
@@ -42,8 +42,9 @@ CLAIM:
 
 Decide:
 - "supported": the passage states what the claim says, with the same numbers, units and conditions.
-- "partial": the passage supports the claim only under a condition the claim drops or changes (for example a specific tire size, engine, trim, model year, region or speed), or some numbers or units differ.
+- "partial": the passage supports the claim only under a condition the claim drops or changes (for example a specific tire size, engine, trim, model year, region or speed). Use "partial" only for a dropped or changed condition.
 - "not_supported": the passage does not say this, or contradicts it.
+If any part of the claim contradicts the passage, or the claim adds an instruction or fact that the passage does not contain, label "not_supported", even if another part of the claim matches.
 Judge only from the passage. Do not use outside knowledge.
 
 Reply with ONLY a JSON object, no other text:
