@@ -55,3 +55,16 @@ def test_show_prints_side_by_side(tmp_path, capsys):
     assert main(["show", str(tmp_path / "v.jsonl"), "--id", "X04", "--width", "100"]) == 0
     out = capsys.readouterr().out
     assert "CLAIM" in out and "CITED PASSAGE" in out and "wrong_vehicle" in out
+
+
+SPLIT = Path(__file__).parents[1] / "data/eval/split.json"
+
+
+def test_split_dev_checks_only_the_13_dev_claims(tmp_path):
+    code, audit = run_check(tmp_path, TRACES, "--split", "dev", "--split-file", str(SPLIT))
+    assert code == 0 and audit["split"] == "dev" and audit["claims"] == 13
+
+
+def test_missing_split_file_stops_at_g1(tmp_path):
+    code, audit = run_check(tmp_path, TRACES, "--split", "dev", "--split-file", str(tmp_path / "nope.json"))
+    assert code == 2 and audit["status"].startswith("STOPPED at G1")

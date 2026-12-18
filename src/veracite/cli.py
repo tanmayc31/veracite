@@ -120,6 +120,14 @@ def cmd_check(a, argv) -> int:
         found = shutil.which(a.claude_cmd) is not None
         gates.append(_gate("G2 judge available", found, f"`{a.claude_cmd}` {'found' if found else 'not found on PATH'}"))
     cache_before = _count_lines(a.cache)
+    wanted = None
+    if a.split:
+        sp = Path(a.split_file)
+        if sp.exists():
+            wanted = set(json.loads(sp.read_text())[a.split])
+            gates[0]["detail"] += f"; split {a.split}: {len(wanted)} claim ids"
+        else:
+            gates[0] = _gate("G1 input contract", False, f"split file not found: {sp}")
 
     rows, skipped_total, no_cite, cited = [], 0, 0, 0
     if all(g["passed"] for g in gates):
@@ -132,6 +140,8 @@ def cmd_check(a, argv) -> int:
             claims, skipped = claims_for_trace(t)
             skipped_total += len(skipped)
             for c in claims:
+                if wanted is not None and c.id not in wanted:
+                    continue
                 v = check_claim(c, t, judge)
                 rows.append(v.to_dict())
                 if a.judge == "live":
@@ -147,7 +157,7 @@ def cmd_check(a, argv) -> int:
     passed = all(g["passed"] for g in gates)
     status = "OK" if passed else ("STOPPED at " + next(g["gate"] for g in gates if not g["passed"]))
     audit = {
-        "run_id": run_id, "status": status,
+        "run_id": run_id, "status": status, "split": a.split,
         "started_at": started.isoformat(timespec="seconds"),
         "finished_at": _now().isoformat(timespec="seconds"),
         "veracite_version": __version__,
@@ -193,6 +203,7 @@ def _append_run_log(path: Path, audit: dict, audit_path: Path):
         f"- Command: `{audit['command']}`",
         f"- Commit: {audit['git_commit'] or 'unknown'} (uncommitted changes: {'yes' if audit['git_uncommitted_changes'] else 'no'})",
         f"- Input: {audit['input']['path']} (sha256 {audit['input']['sha256_12']}, {audit['input']['traces']} traces)",
+        f"- Split: {audit['split'] or 'all claims'}",
         f"- Judge: {j['mode']}, prompt {j['prompt_version']}, cache {j['cache']} "
         f"({j['cache_records_before']} -> {j['cache_records_after']} records)",
         "- Gates: " + "; ".join(f"{g['gate']} {'PASS' if g['passed'] else 'FAIL'} ({g['detail']})" for g in audit["gates"]),
@@ -278,6 +289,8 @@ def main(argv=None) -> int:
     c.add_argument("--run-log", default="RUN_LOG.md")
     c.add_argument("--claude-cmd", default="claude")
     c.add_argument("--timeout", type=float, default=90)
+    c.add_argument("--split", choices=["dev", "heldout"], help="check only this part of the frozen split")
+    c.add_argument("--split-file", default="data/eval/split.json")
 
     s = sub.add_parser("show", help="claim and cited passage side by side")
     s.add_argument("verdicts", nargs="?", default="output/verdicts.jsonl")
