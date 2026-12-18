@@ -28,6 +28,7 @@ from langchain_core.messages import HumanMessage
 
 EXPECTED_COMMIT = "6229162"
 RIDEREADY_CODE = ["agent.py", "manual_data.py"]
+MAX_TOOL_CALLS = 10  # recorder guard: pilot 2 showed X01 looping to a 128k-token crash ($1.31)
 
 CAMRY, ACCORD, EXPLORER = "2023 Toyota Camry", "2022 Honda Accord", "2023 Ford Explorer"
 ELANTRA, TESLA = "2024 Hyundai Elantra", "2024 Tesla Model3"  # exact strings from RideReady app.py
@@ -91,8 +92,17 @@ def gates():
 def record_one(q, commit):
     agent.ACTIVE_VEHICLE = q["vehicle"]
     cfg = {"configurable": {"thread_id": f"veracite-{q['id']}-{uuid.uuid4().hex[:8]}"}}
-    result = agent._agent.invoke({"messages": [HumanMessage(content=q["question"])]}, config=cfg)
-    msgs = result["messages"]
+    status, error, msgs = "answered", None, []
+    try:
+        for state in agent._agent.stream({"messages": [HumanMessage(content=q["question"])]},
+                                         config=cfg, stream_mode="values"):
+            msgs = state["messages"]
+            calls = sum(len(getattr(m, "tool_calls", None) or []) for m in msgs)
+            if calls > MAX_TOOL_CALLS:
+                status, error = "loop_guard", f"recorder stopped after {calls} tool calls (limit {MAX_TOOL_CALLS})"
+                break
+    except Exception as e:  # ERROR is recorded, never confused with EMPTY
+        status, error = "error", f"{type(e).__name__}: {str(e)[:300]}"
 
     tool_queries = [tc.get("args", {}).get("question")
                     for m in msgs for tc in (getattr(m, "tool_calls", None) or [])]
@@ -122,7 +132,10 @@ def record_one(q, commit):
         "tool_outputs": tool_outputs,
         "retrieved": retrieved,
         "parse_warning": parse_warning,
-        "answer": msgs[-1].content,
+        "status": status,
+        "error": error,
+        "n_tool_calls": sum(len(getattr(m, "tool_calls", None) or []) for m in msgs),
+        "answer": msgs[-1].content if (status == "answered" and msgs) else None,
     }
 
 
@@ -147,9 +160,9 @@ def main():
             f.write(json.dumps(t) + "\n")
             top = t["retrieved"][0]["similarity"] if t["retrieved"] else None
             flag = " PARSE_WARNING" if t["parse_warning"] else ""
-            print(f'{t["id"]} [{t["vehicle"]}] chunks={len(t["retrieved"])} top={top}{flag}')
+            print(f'{t["id"]} [{t["vehicle"]}] status={t["status"]} tools={t["n_tool_calls"]} chunks={len(t["retrieved"])} top={top}{flag}')
             print(f'    Q: {t["question"]}')
-            print(f'    A: {t["answer"][:220].replace(chr(10), " ")}')
+            print(f'    A: {(t["answer"] or "(no answer) " + str(t["error"]))[:220].replace(chr(10), " ")}')
     print(f"saved {len(qs)} trace(s): {a.out}")
 
 
