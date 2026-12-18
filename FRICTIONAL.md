@@ -63,3 +63,19 @@
 **What I understand now / still do not understand:** A trace that looks fine in a summary line can be wrong inside, so I check one full record before scaling up. A cross-vehicle question is not just a wrong-citation risk: it can loop and cost money. Also, N02 showed a real scope problem: the answer says 35 psi "for your vehicle" citing p.588, but p.586 lists 33 psi for a different tire size, so the claim drops a trim condition. Still open: why X01 loops only sometimes at temperature 0, and how often other cross-vehicle questions loop.
 
 **Evidence, commit, and next step:** Commits 13841ec (recorder and pilots), 4ecc18d (guard), 6abfda9 (pilot 3 and screenshot). Files data/recorded/traces_pilot*.jsonl. Next: record all 28 questions with the guard on.
+
+## Entry 5 — 2026-12-18 16:58 EST
+
+**Date:** 2026-12-18, written the same day.
+
+**What I tried and expected:** Recorded all 28 questions with the guard on (traces_v1), then built the two checks that need no model: the citation resolver and the vehicle check. Before the full run I expected the cross-vehicle questions to produce most of the wrong-vehicle citations, and RideReady to sometimes cite a page it never retrieved.
+
+**What happened / what I found difficult or checked:** The 28-question run plus pilot 3 cost about 5 cents (balance 3.17 to 3.12), against 1.31 dollars for the one unguarded loop. My second expectation was wrong: all 20 answers that cite a page cite a page RideReady actually retrieved (0 invalid), and all 3 out-of-manual questions declined without a citation. So a fake-citation test (T3) has to use a constructed trace. Most cross-vehicle questions also declined; the one real wrong-vehicle answer is X04, which answers a Model Y question with Model 3 frunk steps and calls it "your Tesla Model Y". N15, a normal question (Elantra clock), hit the loop guard, so loops are not only a cross-vehicle problem. N02 said 35 psi in the pilot and 33 psi in this run; both numbers are in the manual for different tire sizes. Before writing the citation parser I listed every citation in the 28 answers: one format throughout, and many sections are just "General", so I used the page as the key.
+
+**What I did next:** citations.py returns valid, invalid or no_citation per cited page. vehicle.py takes the vehicle named in the question (or the session vehicle if none), compares make, model and year with the chunk metadata, and returns match, mismatch with the reason, or unknown when metadata is missing or two vehicles are named; it never returns match by default. "Model3" and "Model 3" normalize to the same model. Tests use recorded data where possible: T1 on the three pre-fix rerun rows, T2 on X01's real Explorer chunks, X04, X05 (2020 vs 2024 Elantra), and a test that pins the real summary of 20 cited, 0 invalid, 8 with no citation. 19 tests pass.
+
+**What Claude or another person contributed:** Claude wrote both modules and the tests. I decided to test against recorded traces instead of only hand-made examples, and I accepted the known limit that vehicle.py only recognizes models in its catalog.
+
+**What I understand now / still do not understand:** In these 28 traces RideReady's citation failures are about the subject and scope of a real page, not fabricated pages. That shifts where Veracite's value is: the vehicle check and the support check, not page existence. Still open: whether a model judge can tell "number is on the page" from "number is on the page but for a different tire size", which is the N02 case.
+
+**Evidence, commit, and next step:** f1f3e95 (traces_v1), 0066dc9 (citation resolver), 486231d (vehicle check); .venv/bin/pytest -q shows 19 passed. Next: the support judge through claude -p with recorded responses, then T4, T5 and T6.
