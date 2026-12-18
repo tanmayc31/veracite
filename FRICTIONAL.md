@@ -47,3 +47,19 @@
 **What I understand now / still do not understand:** Naming a different vehicle only lowered similarity by about 0.08 to 0.10 compared with the controls, so similarity alone cannot separate an F-150 question from a Camry page. This is the case Veracite's vehicle check exists for. Still open: these are 3 reconstructed questions, not the original one, and one embedding model.
 
 **Evidence, commit, and next step:** data/recorded/t1_prefix_retrieval.json and its .stdout.txt; recording/record_prefix_retrieval.py. Next: record full RideReady traces (questions, retrieved chunks, answers) for the checker.
+
+## Entry 4 — 2026-12-18 16:42 EST
+
+**Date:** 2026-12-18, written the same day.
+
+**What I tried and expected:** Wrote recording/record_traces.py to save full RideReady traces (question, session vehicle, retrieved chunks, answer) for 28 questions Claude drafted and I reviewed: 20 normal, 5 cross-vehicle, 3 out-of-manual. Following the assignment's "run five before a thousand" advice, I piloted 3 questions first (N02, X01, O01). I expected clean traces and roughly a cent per question.
+
+**What happened / what I found difficult or checked:** Pilot 1 looked fine in the terminal, but when I inspected N02 the parser had put all three retrieved chunks into one field, and parse_warning did not fire because it only checked for zero matches. Pilot 2, after the parser fix, crashed on X01 (F-150 question in an Explorer session): RideReady's agent kept re-searching and hit gpt-4o-mini's 128k-token limit. My balance dropped from 4.48 to 3.17 dollars. The OpenAI dashboard showed 282 requests and 17,349,538 tokens for the week, almost all from that one question, and 1 API error (the overflow). I did not expect one question to cost over 100 times a normal one; each loop step resends the whole growing conversation. In pilot 3, X01 answered in 4 tool calls, so the loop happened in 1 of 3 runs.
+
+**What I did next:** Fixed the parser so single-line fields cannot run past their line, and parse_warning now fires when fewer candidates parse than the output contains. Added a recorder guard that stops a question after 10 tool calls (status loop_guard), records crashes as status error and keeps going, and keeps partial messages. RideReady's own code is still unchanged. Saved the usage dashboard as docs/evidence/openai-usage-2026-12-18.png. Kept the broken pilot files in the repo as evidence instead of deleting them.
+
+**What Claude or another person contributed:** Claude wrote the recorder, the parser fix and the guard. Its first parser had the bug, which I caught by asking to see the full N02 trace before recording all 28. Claude explained the cost as a growing resend of the conversation; I checked that against the dashboard rather than accepting it.
+
+**What I understand now / still do not understand:** A trace that looks fine in a summary line can be wrong inside, so I check one full record before scaling up. A cross-vehicle question is not just a wrong-citation risk: it can loop and cost money. Also, N02 showed a real scope problem: the answer says 35 psi "for your vehicle" citing p.588, but p.586 lists 33 psi for a different tire size, so the claim drops a trim condition. Still open: why X01 loops only sometimes at temperature 0, and how often other cross-vehicle questions loop.
+
+**Evidence, commit, and next step:** Commits 13841ec (recorder and pilots), 4ecc18d (guard), 6abfda9 (pilot 3 and screenshot). Files data/recorded/traces_pilot*.jsonl. Next: record all 28 questions with the guard on.
