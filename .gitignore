@@ -18,3 +18,5 @@ venv/
 *.egg-info/
 build/
 dist/
+# generated output (regenerate with: veracite check)
+output/
