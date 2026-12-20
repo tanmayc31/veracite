@@ -95,3 +95,19 @@
 **What I understand now / still do not understand:** Unsupported is not the same as false: a claim can be good advice and still not be on the cited page. Three of 13 dev claims are true facts cited to the wrong page, because RideReady writes one Source line per answer while building it from several chunks. A claim-by-claim check cannot see a terminology bridge the manual never makes, like Autopilot to Autosteer. Still open: how the judge does on the 40 held-out claims, which I will label myself before seeing its answers.
 
 **Evidence, commit, and next step:** fe3b88b (split option), e03bbe3 (prompt v2), bbd340a (seam fix), 76ebd7c (judge cache, RUN_LOG, audits). Next: label the 40 held-out claims blind, get the second reader's labels on a subset, then run the judge on held-out.
+
+## Entry 7 — 2026-12-19 21:27 EST
+
+**Date:** 2026-12-19, written the same day.
+
+**What I tried and expected:** Labeled the 40 held-out claims myself, blind, from sheets with no verdicts (the judge had not run on held-out yet). I expected it to be quick: read the claim, read the page, pick a label.
+
+**What happened / what I found difficult or checked:** My first pass mixed two questions: whether the answer was complete or on-topic, and whether the cited page says the sentence. I re-decided 14 labels using only the second question, and kept my completeness notes because they show something Veracite does not check. Three "claims" were fragments ("Steps: 1.", "2.", "3."), so I found two claim-splitter bugs (numbered lists, sentences ending inside quotes). N11-c7 was a close call: the page says scroll to "Vehicle", the claim says select it; I labeled it not supported. Reading the N11 passage I also noticed the footer says page 320 while RideReady cites p.324; a script over the whole Explorer manual found the offset is +4 on 627 of 630 footers. Labels were committed (8236fb3) before the judge ran on held-out.
+
+**What I did next:** Ran the judge on held-out and built the accuracy report: Veracite agreed with me on 27 of 37 scored claims, caught 5 of 7 failures (the similarity baseline caught 0 of 7), raised 7 false alarms on 30 supported claims, and passed 2 failures as supported (N11-c7, N19-c2). Ran 8 constructed attacks; all held, including a prompt injection in the manual text. Recorded the splitter bugs as strict xfail tests instead of fixing them, because a fix would renumber the frozen held-out claims. Added the ethics gate, the attestation (signed), AGENTS.md, the human card, the README and the honest run.
+
+**What Claude or another person contributed:** Claude wrote the sheets, scripts and documents. I did all 40 labels; Claude did not suggest labels, only re-explained the rule when I asked. The page-number and splitter findings came from my reading of the sheet. I asked Claude to label instead and it declined, because the judge is Claude and it would be grading itself.
+
+**What I understand now / still do not understand:** The held-out numbers are better than the similarity rule but not clean: 2 misses and 7 false alarms in 37. The 8 of 8 break result matters less than the real misses, because I designed those attacks. Still open: the second reader's agreement, and whether my close calls would hold up with another labeler.
+
+**Evidence, commit, and next step:** 2557ac8 (blank sheets), 8236fb3 (labels), 868a4d7 (accuracy report), c54e9fb (break attempt), 48c6a1e (splitter xfail, page check), d38dee9 (AGENTS.md, card, attestation). Next: second reader, Frictional audit, PR, portfolio, video.
