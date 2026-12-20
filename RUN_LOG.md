@@ -66,3 +66,19 @@ One entry per run, written by `veracite check`. Newest last.
 - Failure types: fake citation 1, right vehicle, unsupported 4, right vehicle, unsupported (scope) 1, wrong vehicle 1
 - Judge answers: live 5, not judged 3
 - Audit: reports/audit-20261219-201725.json
+
+## 2026-12-19T20:24:38-05:00 — ethics gate (PASS)
+- PASS P1 no secrets in tracked files: 54 files scanned
+- PASS P2 no secrets in git history: 27 commits scanned
+- PASS P3 no .env / .pkl / .pdf tracked: none tracked
+- PASS P4 no tracked file over 5 MB: none
+- PASS H1 accuracy report reproduces exactly from committed data: byte-identical after rerun
+- PASS H2 no placeholders in docs: none
+
+## 2026-12-19T21:26:11-05:00 — ethics gate (PASS)
+- PASS P1 no secrets in tracked files: 54 files scanned
+- PASS P2 no secrets in git history: 27 commits scanned
+- PASS P3 no .env / .pkl / .pdf tracked: none tracked
+- PASS P4 no tracked file over 5 MB: none
+- PASS H1 accuracy report reproduces exactly from committed data: byte-identical after rerun
+- PASS H2 no placeholders in docs: none
