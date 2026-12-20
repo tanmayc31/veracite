@@ -1,0 +1,15 @@
+== setup (README:14)
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+== test (README:18)
+.................xx..........................................            [100%]
+59 passed, 2 xfailed in 0.73s
+== run (README:20)
+veracite check: OK
+  PASS  G1 input contract: 28 traces, all required fields present
+  PASS  G3 output contract: 53 claims, every verdict in the allowed set
+  claims: 53 from 20 cited answers; 8 answers with no citation; 1 filler sentences skipped
+  verdicts: found_elsewhere 5, partial 3, supported 34, unsupported 9, wrong_vehicle 2
+  audit: /tmp/reports/audit-20261220-232641.json
+== no API key in env: none
