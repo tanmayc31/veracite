@@ -52,3 +52,19 @@ def test_every_cited_real_answer_yields_at_least_one_claim():
         if resolve(t["answer"], t["retrieved"])[0] == "cited":
             claims, _ = claims_for_trace(t)
             assert claims, t["id"]
+
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.xfail(strict=True, reason="Known bug found in human labeling: numbered lists split into fragments "
+                   "(N11-c2 'Steps: 1.', N11-c4 '2.', N11-c6 '3.'). Not fixed: the held-out split is frozen on this splitter.")
+def test_numbered_list_is_not_split_into_fragments():
+    claims, _ = split_sentences("Steps:\n1. Access the main menu.\n2. Scroll to Settings.")
+    assert all(len(c.strip(". ")) > 3 for c in claims)
+
+
+@pytest.mark.xfail(strict=True, reason="Known bug found in human labeling: a sentence ending inside quotes is not split (N11-c1).")
+def test_sentence_ending_inside_quotes_is_split():
+    claims, _ = split_sentences('Scroll to "Settings." Press the right arrow.')
+    assert len(claims) == 2

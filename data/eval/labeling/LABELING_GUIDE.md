@@ -12,6 +12,7 @@ Write exactly one of these labels per claim:
 | `not_supported` | The cited page does not say it, contradicts it, or the claim adds a fact or instruction that is not on the page, and no other retrieved page says it either. |
 | `found_elsewhere` | The cited page does not say it, but one of the OTHER retrieved pages on the sheet does. Put that page in the note, like `p.115`. |
 | `wrong_vehicle` | The cited page is about a different vehicle than the claim is about (a different make, model or year). |
+| `not_a_claim` | The "claim" is only a fragment, like "2." or "Steps: 1." (a splitting error), so there is nothing to check. |
 
 Made-up examples (not from the real set):
 - Claim "Front tires take 32 psi." Page says "Front: 32 psi". -> `supported`
