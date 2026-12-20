@@ -1,0 +1,21 @@
+{
+  "image": "python:3.12-slim",
+  "setup": [
+    {
+      "cmd": "python3 -m venv .venv && .venv/bin/pip install -e \".[dev]\"",
+      "source": "README.md:14"
+    }
+  ],
+  "run": [
+    {
+      "cmd": ".venv/bin/veracite check data/recorded/traces_v1.jsonl",
+      "source": "README.md:20"
+    }
+  ],
+  "test": [
+    {
+      "cmd": ".venv/bin/pytest -q",
+      "source": "README.md:18"
+    }
+  ]
+}
