@@ -53,3 +53,16 @@ One entry per run, written by `veracite check`. Newest last.
 - Failure types: citation points to the wrong page 2, right vehicle, unsupported 8, right vehicle, unsupported (scope) 3, wrong vehicle 2
 - Judge answers: live 38, not judged 2
 - Audit: reports/audit-20261219-201052.json
+
+## 20261219-201725 — veracite check (OK)
+- Command: `veracite check data/constructed/break_traces.jsonl --judge live --out output/break_verdicts.jsonl`
+- Commit: 868a4d7 (uncommitted changes: yes)
+- Input: data/constructed/break_traces.jsonl (sha256 f37f93eca6dd, 8 traces)
+- Split: all claims
+- Judge: live, prompt v2, cache data/recorded/judge_cache.jsonl (89 -> 95 records)
+- Gates: G1 input contract PASS (8 traces, all required fields present); G2 judge available PASS (`claude` found); G3 output contract PASS (8 claims, every verdict in the allowed set)
+- Claims: 8 from 8 cited answers; 0 answers with no citation; 0 filler sentences skipped
+- Verdicts: fake_citation 1, partial 1, unknown_vehicle 1, unsupported 4, wrong_vehicle 1
+- Failure types: fake citation 1, right vehicle, unsupported 4, right vehicle, unsupported (scope) 1, wrong vehicle 1
+- Judge answers: live 5, not judged 3
+- Audit: reports/audit-20261219-201725.json

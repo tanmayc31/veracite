@@ -1,0 +1,62 @@
+{
+  "run_id": "20261219-201725",
+  "status": "OK",
+  "split": null,
+  "started_at": "2026-12-19T20:17:25-05:00",
+  "finished_at": "2026-12-19T20:17:46-05:00",
+  "veracite_version": "0.1.0",
+  "command": "veracite check data/constructed/break_traces.jsonl --judge live --out output/break_verdicts.jsonl",
+  "git_commit": "868a4d7",
+  "git_uncommitted_changes": true,
+  "input": {
+    "path": "data/constructed/break_traces.jsonl",
+    "traces": 8,
+    "sha256_12": "f37f93eca6dd"
+  },
+  "judge": {
+    "mode": "live",
+    "prompt_version": "v2",
+    "cache": "data/recorded/judge_cache.jsonl",
+    "cache_records_before": 89,
+    "cache_records_after": 95
+  },
+  "gates": [
+    {
+      "gate": "G1 input contract",
+      "passed": true,
+      "detail": "8 traces, all required fields present"
+    },
+    {
+      "gate": "G2 judge available",
+      "passed": true,
+      "detail": "`claude` found"
+    },
+    {
+      "gate": "G3 output contract",
+      "passed": true,
+      "detail": "8 claims, every verdict in the allowed set"
+    }
+  ],
+  "cited_answers": 8,
+  "answers_without_citation": 0,
+  "claims": 8,
+  "filler_sentences_skipped": 0,
+  "verdicts": {
+    "fake_citation": 1,
+    "unsupported": 4,
+    "partial": 1,
+    "wrong_vehicle": 1,
+    "unknown_vehicle": 1
+  },
+  "failure_types": {
+    "fake citation": 1,
+    "right vehicle, unsupported": 4,
+    "right vehicle, unsupported (scope)": 1,
+    "wrong vehicle": 1
+  },
+  "judge_answer_sources": {
+    "not judged": 3,
+    "live": 5
+  },
+  "verdicts_file": "output/break_verdicts.jsonl"
+}
