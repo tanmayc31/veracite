@@ -6,9 +6,15 @@
 
 ## 1. How to run it
 
+### Install
+
 From a fresh clone (Python 3.10+):
 
+    git clone https://github.com/tanmayc31/veracite && cd veracite
     python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+
+### Usage
+
     .venv/bin/pytest -q                                          # 59 passed, 2 xfailed (known splitter bugs)
     .venv/bin/python scripts/ethics_gate.py                      # privacy + honesty gate
     .venv/bin/veracite check data/recorded/traces_v1.jsonl       # full pipeline, recorded judge
