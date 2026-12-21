@@ -200,3 +200,12 @@ One entry per run, written by `veracite check`. Newest last.
 - PASS H1 accuracy report reproduces exactly from committed data: byte-identical after rerun
 - PASS H2 no placeholders in docs: none
 - PASS H3 docs state the real test count: pytest: 64 passed
+
+## 2026-12-20T20:12:22-05:00 — ethics gate (PASS)
+- PASS P1 no secrets in tracked files: 78 files scanned
+- PASS P2 no secrets in git history: 36 commits scanned
+- PASS P3 no .env / .pkl / .pdf tracked: none tracked
+- PASS P4 no tracked file over 5 MB: none
+- PASS H1 accuracy report reproduces exactly from committed data: byte-identical after rerun
+- PASS H2 no placeholders in docs: none
+- PASS H3 docs state the real test count: pytest: 64 passed

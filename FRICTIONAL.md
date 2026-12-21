@@ -111,3 +111,19 @@
 **What I understand now / still do not understand:** The held-out numbers are better than the similarity rule but not clean: 2 misses and 7 false alarms in 37. The 8 of 8 break result matters less than the real misses, because I designed those attacks. Still open: the second reader's agreement, and whether my close calls would hold up with another labeler.
 
 **Evidence, commit, and next step:** 2557ac8 (blank sheets), 8236fb3 (labels), 868a4d7 (accuracy report), c54e9fb (break attempt), 48c6a1e (splitter xfail, page check), d38dee9 (AGENTS.md, card, attestation). Next: second reader, Frictional audit, PR, portfolio, video.
+
+## Entry 8 — 2026-12-20 20:12 EST
+
+**Date:** 2026-12-20, written the same day.
+
+**What I tried and expected:** Ran the instructor's Frictional audit, then checked everything from a fresh GitHub clone before recording the video. I expected the audit to find gaps in the docs, and the fresh clone to just work.
+
+**What happened / what I found difficult or checked:** The audit listed two small next steps (a LICENSE and a README Install section), which I fixed. With --run, setup passed in a clean python:3.12-slim container, but run and test were never executed: the receipt says stopped: network-not-off, because the audit could not confirm the network was off on my Docker. So I ran the same README commands in the same image myself and saved the output (reports/clean_container_run.txt). The full check from a fresh clone passed every step, but its output showed three runs writing the same audit file: run ids only went down to the second, so runs in the same second overwrote each other's audit. I also realized that a non-car RAG app would get unknown_vehicle on every claim, so nothing could ever be supported. When I looked at the first HTML report, the key result was hard to see and it looked plain. The second reader agreed with me on 8 of 10 claims (Cohen's kappa 0.62); both disagreements were my closest calls (N11-c7 and N20-c1), and N11-c7 is also one of Veracite's two misses.
+
+**What I did next:** Added milliseconds to run ids with a test; added --no-subject-check and docs/TRACE_FORMAT.md so other RAG apps can use it; built veracite report (a self-contained HTML review report) and redesigned it around headline numbers after my feedback; scored the second reader with scripts/agreement.py and updated the README, portfolio and attestation from the computed figures; wrote the AI Use Disclosure; added ethics-gate check H3 so the docs' test count can never drift from the real one.
+
+**What Claude or another person contributed:** The second reader labeled 10 claims independently. Claude wrote the fixes, the report and the scripts, and caught the audit-file collision in the verification table. I chose what the report should emphasize, asked for the any-RAG question to be answered, and reviewed the disclosure.
+
+**What I understand now / still do not understand:** An audit that cannot run the tests is not the same as tests that fail, and I should report it that way. The claims that are hard for two people are the same ones that are hard for the judge. Still open: the labeling license question for the course (I used MIT for the code and excluded the manual excerpts).
+
+**Evidence, commit, and next step:** c892ae8 (audit fixes), 058be23 (run spec), 1f97c20 (container evidence, portfolio), 7a47d77 (audit-id fix, any-RAG mode), 576ed79 (HTML report), 42638a4 (second reader), e9824cf (disclosure, H3). Next: pull request, video, submission.
