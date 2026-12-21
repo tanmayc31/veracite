@@ -79,7 +79,7 @@ confusion = Counter((r["human"], r["veracite"]) for r in scored)
 
 result = {
     "n_heldout": len(rows), "n_excluded_not_a_claim": len(excluded), "n_scored": n,
-    "judge": f"recorded claude -p answers, prompt {PROMPT_VERSION}", "labeler": "Tanmay (single labeler; second reader pending)",
+    "judge": f"recorded claude -p answers, prompt {PROMPT_VERSION}", "labeler": "Tanmay (ground truth); second reader on a 10-claim subset: reports/agreement_reader2.md",
     "agreement": sum(r["agree"] for r in scored),
     "pass_line": {"false_supported_on_wrong_vehicle": len(fs_wv), "false_mismatch": len(fm),
                   "passed": len(fs_wv) == 0 and len(fm) <= 2},
@@ -123,7 +123,7 @@ for r in scored:
 md += ["", "## Excluded (not a claim)", ""]
 md += [f"- {r['claim_id']}: {r['claim']!r}; Veracite said `{r['veracite_verdict']}` (never supported)" for r in excluded]
 md += ["", "## Limits of this evaluation", "",
-       f"- One labeler so far; a second reader's agreement is reported separately.",
+       f"- Ground truth is one labeler; a second reader labeled a 10-claim subset (reports/agreement_reader2.md).",
        f"- n = {n} claims from {len({r['claim_id'].split('-')[0] for r in scored})} answers, one domain (car manuals), five manuals.",
        f"- Wrong-vehicle n = {by_type['wrong_vehicle']['n']}, both from one answer (X04); that pass-line item is rule-enforced, not measured on many cases.",
        "- The judge is one model (Claude via claude -p); RideReady's answers came from gpt-4o-mini."]

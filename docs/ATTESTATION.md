@@ -38,6 +38,7 @@ Labels: **record** (a stored file), **script-output** (computed by a script in t
 | False alarms: Veracite / baseline | 7 of 30 / 0 of 30 | same | same |
 | False supported (any type) | 2 of 7 (N11-c7, N19-c2) | same | same |
 | Pass line: false supported on wrong-vehicle / false mismatch | 0 / 0 (rule-enforced; wrong-vehicle n = 2) | same | same |
+| Second-reader agreement | 8 of 10 (Cohen's kappa 0.62) | `scripts/agreement.py` | `reports/agreement_reader2.json` |
 | Break attempt | 8 of 8 held | `scripts/break_attempts.py` | `reports/break_attempts.md` |
 | T1 pre-fix rerun similarities | 0.557, 0.663, 0.545 | `recording/record_prefix_retrieval.py` | `data/recorded/t1_prefix_retrieval.json` |
 | Explorer page offset | +4 on 627 of 630 footers | `scripts/page_offset_check.py` | **local-evidence** (RideReady index, not committed); `reports/page_offset_explorer.md` |

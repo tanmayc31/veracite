@@ -51,7 +51,7 @@ From a fresh clone (Python 3.10+):
 | Baseline: RideReady's rule "cited page similarity >= 0.25" | caught 0 of 7 failures | same report |
 | Pass line from the plan (0 false supported on wrong-vehicle, at most 2 false mismatch) | 0 and 0: met, but wrong-vehicle n = 2 and rule-enforced | same report |
 | Break attempt: 8 constructed attacks (prompt injection, unit swap, negation flip, ...) | 8 of 8 held | `scripts/break_attempts.py` -> `reports/break_attempts.md` |
-| Second human reader on 10 held-out claims | pending at time of writing | `data/eval/labeling/` |
+| Second human reader on 10 held-out claims | agreed on 8 of 10 (Cohen's kappa 0.62) | `scripts/agreement.py` -> `reports/agreement_reader2.md` |
 | T1: original RideReady failure rerun on pre-fix commit 42bb7b3 | F-150 questions matched Camry pages at 0.545-0.663, above the 0.25 floor | `data/recorded/t1_prefix_retrieval.json` |
 | Privacy + honesty gate | PASS | `reports/ethics_gate.md` |
 
@@ -78,4 +78,4 @@ The full dated record: `FRICTIONAL.md`. Run history: `RUN_LOG.md`. For AI agents
 
 ## Limits
 
-One labeler (second reader pending), 37 scored claims, one domain and five manuals, one judge model. Source text comes from PDF extraction, which flattens tables. Manual excerpts in `data/` are short passages kept for checking; the full manuals and RideReady's index are not in this repository.
+One main labeler (a second reader agreed on 8 of 10 (Cohen's kappa 0.62) on a subset), 37 scored claims, one domain and five manuals, one judge model. Source text comes from PDF extraction, which flattens tables. Manual excerpts in `data/` are short passages kept for checking; the full manuals and RideReady's index are not in this repository.

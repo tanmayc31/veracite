@@ -1,0 +1,20 @@
+{
+  "n": 10,
+  "agree": 8,
+  "cohens_kappa": 0.62,
+  "chance_agreement": 0.48,
+  "disagreements": [
+    {
+      "claim_id": "N11-c7",
+      "main": "not_supported",
+      "second": "not_a_claim",
+      "veracite": "supported"
+    },
+    {
+      "claim_id": "N20-c1",
+      "main": "found_elsewhere",
+      "second": "supported",
+      "veracite": "found_elsewhere"
+    }
+  ]
+}

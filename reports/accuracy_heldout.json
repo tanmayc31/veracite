@@ -3,7 +3,7 @@
   "n_excluded_not_a_claim": 3,
   "n_scored": 37,
   "judge": "recorded claude -p answers, prompt v2",
-  "labeler": "Tanmay (single labeler; second reader pending)",
+  "labeler": "Tanmay (ground truth); second reader on a 10-claim subset: reports/agreement_reader2.md",
   "agreement": 27,
   "pass_line": {
     "false_supported_on_wrong_vehicle": 0,

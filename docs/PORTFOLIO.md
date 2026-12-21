@@ -57,7 +57,7 @@ The similarity rule trusted every citation it was given. Veracite caught most of
 
 - **Verified by code, from records:** whether the cited page was retrieved; whether it is about the right vehicle; whether the judge's quote is really on the page.
 - **Model judgment (labeled as such):** whether the page supports the claim. The judge is Claude via `claude -p`; its raw answers are stored.
-- **Human judgment:** the 40 held-out labels (mine) and a second reader's labels on a subset.
+- **Human judgment:** the 40 held-out labels (mine) and a second reader's labels on a 10-claim subset, where we agreed on 8 of 10 (Cohen's kappa 0.62).
 - **Not available:** trim (not in the index). Every number on this page comes from a script in the repository; `docs/ATTESTATION.md` maps each one to its source, and an ethics gate fails if the accuracy report's numbers change.
 
 ## Failure modes and the limit it cannot verify
