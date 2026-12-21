@@ -275,6 +275,22 @@ def cmd_show(a) -> int:
     return 0
 
 
+def cmd_report(a) -> int:
+    from .report import build_html
+    p = Path(a.verdicts)
+    if not p.exists():
+        print(f"no verdicts file at {p}; run `veracite check` first", file=sys.stderr)
+        return 2
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    acc = json.loads(Path(a.accuracy).read_text()) if a.accuracy else None
+    meta = f"{len(rows)} claims from {p}; generated {_now().isoformat(timespec='seconds')}; commit {_git('rev-parse', '--short', 'HEAD') or 'unknown'}"
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(build_html(rows, acc, a.title, meta))
+    print(f"wrote {out} ({len(rows)} claims{', with accuracy' if acc else ''})")
+    return 0
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(prog="veracite", description=__doc__.splitlines()[0])
@@ -303,8 +319,14 @@ def main(argv=None) -> int:
     s.add_argument("--limit", type=int)
     s.add_argument("--width", type=int)
 
+    r = sub.add_parser("report", help="self-contained HTML review report")
+    r.add_argument("verdicts", nargs="?", default="output/verdicts.jsonl")
+    r.add_argument("--accuracy", help="include an accuracy report, e.g. reports/accuracy_heldout.json")
+    r.add_argument("--out", default="output/report.html")
+    r.add_argument("--title", default="Veracite review report")
+
     a = ap.parse_args(argv)
-    return cmd_check(a, argv) if a.cmd == "check" else cmd_show(a)
+    return {"check": lambda: cmd_check(a, argv), "show": lambda: cmd_show(a), "report": lambda: cmd_report(a)}[a.cmd]()
 
 
 if __name__ == "__main__":
