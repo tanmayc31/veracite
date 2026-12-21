@@ -76,6 +76,10 @@ The similarity rule trusted every citation it was given. Veracite caught most of
 
 ## Demo
 
+- Video walkthrough with a live terminal run: https://youtu.be/3dAedJgKGx8
+- Pull request with the full change and its description: https://github.com/tanmayc31/veracite/pull/1
+- Review report: `reports/review_report.html` in the repository
+
 From a fresh clone:
 
     python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"

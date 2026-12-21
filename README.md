@@ -4,6 +4,10 @@
 
 **Headline result (held-out, n = 37 claims, labeled blind by a human):** Veracite caught 5 of 7 human-labeled failures; RideReady's own similarity rule caught 0 of 7. Cost: 7 false alarms on 30 supported claims, and 2 failures passed as supported. Details: `reports/accuracy_heldout.md`.
 
+**Demo video (3-6 min, includes an uncut live terminal run):** https://youtu.be/3dAedJgKGx8  
+**Pull request:** https://github.com/tanmayc31/veracite/pull/1  
+**Review report:** `reports/review_report.html` (download and open in a browser)
+
 ## How it works
 
 ~~~mermaid
