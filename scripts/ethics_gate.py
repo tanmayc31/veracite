@@ -47,6 +47,12 @@ for d in DOCS:
     for f in ([Path(d)] if Path(d).is_file() else Path(d).rglob("*.md") if Path(d).is_dir() else []):
         ph += [f"{f}:{i}" for i, line in enumerate(f.read_text().splitlines(), 1) if PLACEHOLDER.search(line)]
 checks.append(("H2 no placeholders in docs", not ph, ", ".join(ph) or "none"))
+t = subprocess.run([sys.executable, "-m", "pytest", "-q"], capture_output=True, text=True).stdout
+m = re.search(r"(\d+) passed", t)
+real = m.group(1) if m else "?"
+stale = [f"{f}: {c}" for f in ["README.md", "AGENTS.md", "docs/CARD.md", "docs/PORTFOLIO.md"] if Path(f).exists()
+         for c in re.findall(r"\b(\d+) (?:passed|tests)\b", Path(f).read_text()) if c != real]
+checks.append(("H3 docs state the real test count", not stale, f"pytest: {real} passed" + (f"; stale: {stale}" if stale else "")))
 
 ok = all(c[1] for c in checks)
 now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")

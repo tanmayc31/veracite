@@ -34,7 +34,7 @@ From a fresh clone (Python 3.10+):
 
 ### Usage
 
-    .venv/bin/pytest -q                                          # 59 passed, 2 xfailed (known splitter bugs)
+    .venv/bin/pytest -q                                          # 64 passed, 2 xfailed (known splitter bugs)
     .venv/bin/python scripts/ethics_gate.py                      # privacy + honesty gate
     .venv/bin/veracite check data/recorded/traces_v1.jsonl       # full pipeline, recorded judge
     .venv/bin/veracite show --id X04                             # claim and cited passage side by side
@@ -46,7 +46,7 @@ From a fresh clone (Python 3.10+):
 
 | Check | Result | Reproduce |
 |---|---|---|
-| Unit and rule tests (T1-T6 from the project plan, gates, judge parsing, seam merge) | 59 passed, 2 known bugs xfail | `.venv/bin/pytest -q` |
+| Unit and rule tests (T1-T6 from the project plan, gates, judge parsing, seam merge) | 64 passed, 2 known bugs xfail | `.venv/bin/pytest -q` |
 | Held-out accuracy vs blind human labels | agrees on 27 of 37; failures caught 5 of 7; false alarms 7 of 30 | `scripts/accuracy_report.py` -> `reports/accuracy_heldout.md` |
 | Baseline: RideReady's rule "cited page similarity >= 0.25" | caught 0 of 7 failures | same report |
 | Pass line from the plan (0 false supported on wrong-vehicle, at most 2 false mismatch) | 0 and 0: met, but wrong-vehicle n = 2 and rule-enforced | same report |
@@ -54,6 +54,8 @@ From a fresh clone (Python 3.10+):
 | Second human reader on 10 held-out claims | agreed on 8 of 10 (Cohen's kappa 0.62) | `scripts/agreement.py` -> `reports/agreement_reader2.md` |
 | T1: original RideReady failure rerun on pre-fix commit 42bb7b3 | F-150 questions matched Camry pages at 0.545-0.663, above the 0.25 floor | `data/recorded/t1_prefix_retrieval.json` |
 | Privacy + honesty gate | PASS | `reports/ethics_gate.md` |
+| Clean Linux container (python:3.12-slim), README commands | install OK, tests pass, `veracite check` OK, no API key in env | `reports/clean_container_run.txt` |
+| Frictional audit `--run` | setup passed; run and test were not executed: the audit stopped with `network-not-off` (its network check failed on this machine's Docker), so the same commands were run in the container manually (row above) | Frictional report, not committed |
 
 Every figure and its source: `docs/ATTESTATION.md`. Real run output: `docs/HONEST_RUN.md`.
 

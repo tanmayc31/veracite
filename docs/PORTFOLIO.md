@@ -31,7 +31,7 @@ flowchart LR
 - The vehicle check runs before any model call, so a wrong-vehicle citation can never be passed as supported.
 - The judge's answer is checked too: its quote must appear in the page text, or the claim is not marked supported.
 - Any judge failure or timeout becomes `unverified`, never `supported`.
-- Python standard library only. 59 tests run from recorded judge answers with no model, no API key and no network, verified in a clean `python:3.12-slim` container.
+- Python standard library only. 64 tests run from recorded judge answers with no model, no API key and no network, verified in a clean `python:3.12-slim` container.
 
 ## The measurable improvement
 

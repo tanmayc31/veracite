@@ -47,7 +47,7 @@ Each gate has a failure path. A gate without one is decoration.
 Run from the repository root:
 
     python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"     # install
-    .venv/bin/pytest -q                                            # expect: 59 passed, 2 xfailed
+    .venv/bin/pytest -q                                            # expect: 64 passed, 2 xfailed
     .venv/bin/python scripts/ethics_gate.py                        # G0, expect PASS
     .venv/bin/veracite check data/recorded/traces_v1.jsonl         # recorded judge, no model
     .venv/bin/veracite show --id X04                               # inspect a claim
@@ -66,7 +66,7 @@ Live judge (needs a Claude Code login, counts against the human's usage): add `-
 
 ## 7. Verification checks
 
-- `.venv/bin/pytest -q` shows `59 passed, 2 xfailed` (the two xfails are known claim-splitter bugs).
+- `.venv/bin/pytest -q` shows `64 passed, 2 xfailed` (the two xfails are known claim-splitter bugs).
 - `scripts/ethics_gate.py` prints PASS for P1-P4 and H1-H2.
 - `veracite check data/recorded/traces_v1.jsonl` prints PASS for G1 and G3 and `claims: 53`.
 - `scripts/accuracy_report.py` leaves `reports/accuracy_heldout.json` byte-identical (`git diff --quiet reports/`).

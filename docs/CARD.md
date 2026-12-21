@@ -25,7 +25,7 @@ Python 3.10+, `pytest` for tests. The live judge needs Claude Code signed in (`c
 
 ## Annotated commands
 
-    .venv/bin/pytest -q                                         # 59 tests; 2 known splitter bugs marked xfail
+    .venv/bin/pytest -q                                         # 64 tests; 2 known splitter bugs marked xfail
     .venv/bin/python scripts/ethics_gate.py                     # privacy + honesty gate; must PASS first
     .venv/bin/veracite check data/recorded/traces_v1.jsonl      # no model: replays recorded judge answers
     .venv/bin/veracite check FILE --judge live --split dev      # live claude -p; dev claims only
