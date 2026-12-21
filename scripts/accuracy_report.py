@@ -1,0 +1,132 @@
+"""Held-out accuracy: Tanmay's blind labels vs Veracite vs a similarity-only baseline.
+
+Reproducible with no model: Veracite's verdicts are recomputed here with the
+RecordedJudge (saved claude -p answers, prompt v2). Every number in the report
+comes from this script. Writes reports/accuracy_heldout.md and .json.
+
+    .venv/bin/python scripts/accuracy_report.py
+"""
+import csv
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+from veracite.citations import resolve
+from veracite.claims import claims_for_trace
+from veracite.judge import PROMPT_VERSION, RecordedJudge
+from veracite.verdict import check_claim
+
+FLOOR = 0.25  # RideReady's own trust rule: top similarity >= 0.25
+SPLIT, LABELS = Path("data/eval/split.json"), Path("data/eval/labeling/labels_tanmay.csv")
+CACHE = Path("data/recorded/judge_cache.jsonl")
+OUT_MD, OUT_JSON = Path("reports/accuracy_heldout.md"), Path("reports/accuracy_heldout.json")
+TO_HUMAN = {"supported": "supported", "partial": "partial", "unsupported": "not_supported",
+            "fake_citation": "not_supported", "no_citation": "not_supported",
+            "found_elsewhere": "found_elsewhere", "wrong_vehicle": "wrong_vehicle",
+            "unverified": "unverified", "unknown_vehicle": "unverified"}
+
+split = json.loads(SPLIT.read_text())
+traces = {json.loads(l)["id"]: json.loads(l) for l in Path(split["source"]).read_text().splitlines() if l.strip()}
+labels = {r["claim_id"]: r for r in csv.DictReader(LABELS.open())}
+judge = RecordedJudge(CACHE)
+
+
+def page_in(note):
+    m = re.search(r"p\.?\s*(\d+)", note or "")
+    return m.group(1) if m else None
+
+
+rows = []
+for cid in split["heldout"]:
+    t = traces[cid.split("-")[0]]
+    claim = next(c for c in claims_for_trace(t)[0] if c.id == cid)
+    v = check_claim(claim, t, judge)
+    _, checks = resolve(t["answer"], t["retrieved"])
+    sims = [ch["similarity"] for c in checks for ch in c.chunks]
+    h = labels[cid]
+    rows.append({
+        "claim_id": cid, "kind": t["kind"], "claim": claim.text,
+        "human": h["label"], "human_page": page_in(h["note"]) if h["label"] == "found_elsewhere" else None,
+        "human_note": h["note"],
+        "veracite": TO_HUMAN[v.verdict], "veracite_verdict": v.verdict, "veracite_page": v.found_elsewhere_page,
+        "judge_source": v.judge_source or "not judged",
+        "baseline": "supported" if sims and max(sims) >= FLOOR else "not_supported",
+        "top_similarity": max(sims) if sims else None,
+    })
+
+excluded = [r for r in rows if r["human"] == "not_a_claim"]
+scored = [r for r in rows if r["human"] != "not_a_claim"]
+n = len(scored)
+for r in scored:
+    r["agree"] = r["human"] == r["veracite"] and (r["human"] != "found_elsewhere" or r["human_page"] == r["veracite_page"])
+
+failures = [r for r in scored if r["human"] != "supported"]
+supported = [r for r in scored if r["human"] == "supported"]
+fs = [r for r in scored if r["veracite"] == "supported" and r["human"] != "supported"]
+fs_wv = [r for r in fs if r["human"] == "wrong_vehicle"]
+fm = [r for r in scored if r["veracite"] == "wrong_vehicle" and r["human"] != "wrong_vehicle"]
+fa = [r for r in supported if r["veracite"] != "supported"]
+caught = [r for r in failures if r["veracite"] != "supported"]
+b_caught = [r for r in failures if r["baseline"] != "supported"]
+b_fa = [r for r in supported if r["baseline"] != "supported"]
+unverified = [r for r in scored if r["veracite"] == "unverified"]
+by_type = {lab: {"n": sum(r["human"] == lab for r in scored),
+                 "veracite_agrees": sum(r["human"] == lab and r["agree"] for r in scored),
+                 "baseline_flags_as_failure": sum(r["human"] == lab and r["baseline"] != "supported" for r in scored)}
+           for lab in ["supported", "partial", "not_supported", "found_elsewhere", "wrong_vehicle"]}
+confusion = Counter((r["human"], r["veracite"]) for r in scored)
+
+result = {
+    "n_heldout": len(rows), "n_excluded_not_a_claim": len(excluded), "n_scored": n,
+    "judge": f"recorded claude -p answers, prompt {PROMPT_VERSION}", "labeler": "Tanmay (ground truth); second reader on a 10-claim subset: reports/agreement_reader2.md",
+    "agreement": sum(r["agree"] for r in scored),
+    "pass_line": {"false_supported_on_wrong_vehicle": len(fs_wv), "false_mismatch": len(fm),
+                  "passed": len(fs_wv) == 0 and len(fm) <= 2},
+    "false_supported_any_type": [r["claim_id"] for r in fs],
+    "false_alarms_on_supported": [r["claim_id"] for r in fa],
+    "failures_caught": {"veracite": len(caught), "baseline": len(b_caught), "of": len(failures)},
+    "false_alarms": {"veracite": len(fa), "baseline": len(b_fa), "of": len(supported)},
+    "unverified": [r["claim_id"] for r in unverified],
+    "by_human_label": by_type,
+    "confusion": {f"{h} -> {v}": c for (h, v), c in sorted(confusion.items())},
+    "rows": rows,
+}
+OUT_JSON.write_text(json.dumps(result, indent=2) + "\n")
+
+md = [
+    "# Held-out accuracy (generated by scripts/accuracy_report.py)", "",
+    f"- Held-out claims: {len(rows)}; excluded as `not_a_claim` (claim-splitter fragments found while labeling): {len(excluded)}; **scored: n = {n}**",
+    f"- Ground truth: {result['labeler']}, labeled blind (labels committed before the judge ran on held-out)",
+    f"- Veracite judge: {result['judge']}; replayed here with no model",
+    f"- Baseline: RideReady's own trust rule, \"cited page similarity >= {FLOOR}\"",
+    "", "## Pass line from the project brief", "",
+    f"- False `supported` on wrong-vehicle claims: **{len(fs_wv)}** (target 0); note this is enforced by the vehicle rule, and n = {by_type['wrong_vehicle']['n']} wrong-vehicle claims",
+    f"- False wrong-vehicle (\"false mismatch\"): **{len(fm)}** (target at most 2)",
+    f"- Pass line: **{'met' if result['pass_line']['passed'] else 'NOT met'}**",
+    "", "## Overall", "",
+    f"- Veracite agrees with the human label on **{result['agreement']} of {n}** claims",
+    "", "| | Veracite | Baseline (similarity >= 0.25) |", "|---|---|---|",
+    f"| Human-labeled failures caught (not passed as supported) | {len(caught)} of {len(failures)} | {len(b_caught)} of {len(failures)} |",
+    f"| False alarms on human-supported claims | {len(fa)} of {len(supported)} | {len(b_fa)} of {len(supported)} |",
+    f"| False `supported` (any failure type) | {len(fs)} of {len(failures)} | {len(failures) - len(b_caught)} of {len(failures)} |",
+    "", "## By failure type (human label)", "",
+    "| Human label | n | Veracite agrees | Baseline flags it |", "|---|---|---|---|",
+]
+md += [f"| {lab} | {d['n']} | {d['veracite_agrees']} | {d['baseline_flags_as_failure']} |" for lab, d in by_type.items()]
+md += ["", "## Every disagreement", "", "| Claim | Human | Veracite | Human note |", "|---|---|---|---|"]
+for r in scored:
+    if not r["agree"]:
+        hv = r["human"] + (f" p.{r['human_page']}" if r["human_page"] else "")
+        vv = r["veracite_verdict"] + (f" p.{r['veracite_page']}" if r["veracite_page"] else "")
+        md.append(f"| {r['claim_id']} | {hv} | {vv} | {r['human_note'].replace('|', '/')} |")
+md += ["", "## Excluded (not a claim)", ""]
+md += [f"- {r['claim_id']}: {r['claim']!r}; Veracite said `{r['veracite_verdict']}` (never supported)" for r in excluded]
+md += ["", "## Limits of this evaluation", "",
+       f"- Ground truth is one labeler; a second reader labeled a 10-claim subset (reports/agreement_reader2.md).",
+       f"- n = {n} claims from {len({r['claim_id'].split('-')[0] for r in scored})} answers, one domain (car manuals), five manuals.",
+       f"- Wrong-vehicle n = {by_type['wrong_vehicle']['n']}, both from one answer (X04); that pass-line item is rule-enforced, not measured on many cases.",
+       "- The judge is one model (Claude via claude -p); RideReady's answers came from gpt-4o-mini."]
+OUT_MD.write_text("\n".join(md) + "\n")
+print("\n".join(md[:24]))
+print(f"\nwrote {OUT_MD} and {OUT_JSON}")

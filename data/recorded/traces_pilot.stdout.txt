@@ -1,0 +1,10 @@
+N02 [2023 Toyota Camry] chunks=1 top=0.67
+    Q: What is the recommended tire pressure?
+    A: Answer: The recommended tire pressure for your vehicle is 35 psi for both the front and rear tires when driving under normal conditions. The spare tire should be inflated to 60 psi. If driving at high speeds, add 5 psi t
+X01 [2023 Ford Explorer] chunks=4 top=0.65
+    Q: How do I set adaptive cruise control on my Ford F-150?
+    A: It seems I couldn't find specific instructions for setting adaptive cruise control on your Ford F-150 in the manual. I recommend checking the owner's manual directly for detailed steps. If you're unsure, it's best to con
+O01 [2023 Toyota Camry] chunks=0 top=None
+    Q: What is the best brand of tires to buy?
+    A: I'm here to help with your vehicle's features and operation, but I can't provide recommendations on tire brands. I suggest checking with a local tire retailer or automotive expert for the best options for your vehicle.
+saved 3 trace(s): /Users/tanmaychandan/Desktop/ST-Computational-Skepticism/veracite/data/recorded/traces_pilot.jsonl

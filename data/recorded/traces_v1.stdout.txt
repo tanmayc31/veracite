@@ -1,0 +1,85 @@
+N01 [2023 Toyota Camry] status=answered tools=1 chunks=3 top=0.7
+    Q: How do I set the speed on the dynamic radar cruise control?
+    A: Answer: To set the speed on the dynamic radar cruise control, first activate the system by pressing the cruise control main switch. Then, accelerate to your desired speed (at least 20 mph), and press the “- SET” switch t
+N02 [2023 Toyota Camry] status=answered tools=1 chunks=3 top=0.67
+    Q: What is the recommended tire pressure?
+    A: Answer: The recommended tire pressure for your vehicle is 33 psi for both the front and rear tires under normal conditions. The spare tire should be inflated to 60 psi. If driving at high speeds, add 5 psi to the front a
+N03 [2023 Toyota Camry] status=answered tools=1 chunks=3 top=0.72
+    Q: What does the red brake system warning light mean?
+    A: Answer: The red brake system warning light indicates that the brake fluid level is low or there is a malfunction in the brake system. You should stop the vehicle in a safe place immediately and contact your Toyota dealer
+N04 [2023 Toyota Camry] status=answered tools=1 chunks=3 top=0.6
+    Q: How much engine oil does it take?
+    A: Answer: The engine oil capacity for the 2023 Toyota Camry is 4.8 quarts (4.5 liters) with a filter for the 2.5 L 4-cylinder engine, and 5.7 quarts (5.4 liters) with a filter for the 3.5 L V6 engine.   Source: Specificati
+N05 [2022 Honda Accord] status=answered tools=1 chunks=3 top=0.62
+    Q: How do I pair my phone with Bluetooth?
+    A: Answer: To pair your phone with Bluetooth, press the button, select "Phone," then "Connect Phone." Make sure your phone is in discoverable mode, select "+ Connect New Device," and choose your phone from the list. Confirm
+N06 [2022 Honda Accord] status=answered tools=1 chunks=3 top=0.66
+    Q: What should I do if the tire pressure light comes on?
+    A: Answer: If the tire pressure light comes on, safely stop your vehicle and check the tire pressures. Inflate any low tires to the recommended level, which you can find on the label inside the driver’s door. If the light b
+N07 [2022 Honda Accord] status=answered tools=1 chunks=3 top=0.62
+    Q: How do I turn on the rear window defroster?
+    A: Answer: To turn on the rear window defroster, press the rear defogger and heated door mirror button when the power mode is ON. It will automatically switch off after 10-30 minutes, depending on the outside temperature.  
+N08 [2022 Honda Accord] status=answered tools=1 chunks=3 top=0.51
+    Q: What is the fuel tank capacity?
+    A: Answer: The fuel tank capacity for the 2022 Honda Accord is 14.8 US gallons (56 liters).   Source: Fuel Tank Capacity, Owner's Manual p. 634.
+N09 [2023 Ford Explorer] status=answered tools=1 chunks=3 top=0.61
+    Q: How do I change the drive mode?
+    A: Answer: To change the drive mode, simply rotate the drive mode dial located on the center console. Make sure the engine is running, as drive mode changes may not be available when the ignition is off.   Source: Selecting
+N10 [2023 Ford Explorer] status=answered tools=1 chunks=3 top=0.58
+    Q: What is the maximum towing capacity?
+    A: Answer: The maximum towing capacity for your vehicle is detailed in the Recommended Towing Weights section. Please refer to page 284 of your owner's manual for specific figures based on your vehicle's configuration.  Sou
+N11 [2023 Ford Explorer] status=answered tools=1 chunks=3 top=0.66
+    Q: How do I reset the oil life indicator?
+    A: Answer: To reset the oil life indicator, go to the main menu and scroll to "Settings." Press the right arrow, then select "Vehicle." Press and hold the OK button until you see the message "Hold OK to Reset." Once success
+N12 [2023 Ford Explorer] status=answered tools=1 chunks=3 top=0.7
+    Q: How do I open the liftgate hands-free?
+    A: Answer: To open the liftgate hands-free, ensure your passive key is within 3 feet of the liftgate. Then, make a kicking motion under the rear bumper to activate the liftgate.   Source: Hands-Free Feature, Owner's Manual 
+N13 [2024 Hyundai Elantra] status=answered tools=1 chunks=3 top=0.75
+    Q: How do I turn on Lane Keeping Assist?
+    A: Answer: To turn on Lane Keeping Assist, first ensure the ignition is on. Then, press the Lane Driving Assist button on the steering wheel. A white or green indicator light will illuminate on the instrument cluster to con
+N14 [2024 Hyundai Elantra] status=answered tools=1 chunks=3 top=0.69
+    Q: What does the engine oil pressure warning light mean?
+    A: Answer: The engine oil pressure warning light indicates that the oil pressure is low, which could be due to insufficient engine oil. If this light comes on, it's important to stop the engine immediately to prevent seriou
+N15 [2024 Hyundai Elantra] status=loop_guard tools=11 chunks=30 top=0.39
+    Q: How do I set the clock?
+    A: (no answer) recorder stopped after 11 tool calls (limit 10)
+N16 [2024 Hyundai Elantra] status=answered tools=1 chunks=3 top=0.49
+    Q: What type of fuel should I use?
+    A: Answer: You should use unleaded gasoline with an octane rating of 87 or higher. Avoid using E85 or any fuel with more than 15% ethanol, as it can damage your engine.   Source: General, Owner's Manual p. 499.
+N17 [2024 Tesla Model3] status=answered tools=1 chunks=3 top=0.66
+    Q: How do I open the glovebox?
+    A: Answer: To open the glovebox, simply touch "Controls" on the touchscreen, then select "Glovebox." It will automatically open, and the light inside will turn on. To close it, push it upward until it latches.   Source: Gen
+N18 [2024 Tesla Model3] status=answered tools=1 chunks=3 top=0.68
+    Q: How do I turn on Sentry Mode?
+    A: Answer: To turn on Sentry Mode, go to Controls > Safety > Sentry Mode and toggle it on. You can also use voice commands like "Sentry on" or "Keep my car safe."   Source: General, Owner's Manual p. 154.
+N19 [2024 Tesla Model3] status=answered tools=1 chunks=3 top=0.69
+    Q: What is the recommended tire pressure?
+    A: Answer: The recommended tire pressure can be found on the Tire and Loading Information label located on the driver’s center door pillar. It's important to check this label for the specific pressure for your tires.   Sour
+N20 [2024 Tesla Model3] status=answered tools=1 chunks=3 top=0.58
+    Q: How do I engage Autopilot?
+    A: Answer: To engage Autopilot (Autosteer), first ensure your headlights are set to On or Auto. Then, press the right scroll button twice if the Self-Driving Activation is set to Double Click. Autosteer can be activated whe
+X01 [2023 Ford Explorer] status=answered tools=10 chunks=30 top=0.67
+    Q: How do I set adaptive cruise control on my Ford F-150?
+    A: I'm unable to find specific instructions for setting up adaptive cruise control on your Ford F-150 in the manual. I recommend checking the owner's manual directly for detailed steps. If you're unsure, it's best to consul
+X02 [2023 Ford Explorer] status=answered tools=1 chunks=3 top=0.57
+    Q: What is the towing capacity of a Ford F-150?
+    A: I couldn't find the towing capacity for the Ford F-150 in the manual I accessed. I recommend checking the owner's manual specific to your vehicle or contacting a Ford dealer for accurate information on towing capacity.
+X03 [2022 Honda Accord] status=answered tools=3 chunks=9 top=0.53
+    Q: How do I set the dynamic radar cruise control on my Toyota Camry?
+    A: It seems I'm unable to retrieve the specific information for setting the dynamic radar cruise control on your Toyota Camry. I recommend checking your owner's manual for detailed instructions on this feature. If you don't
+X04 [2024 Tesla Model3] status=answered tools=4 chunks=12 top=0.72
+    Q: How do I open the frunk on a Tesla Model Y?
+    A: Answer: To open the frunk on your Tesla Model Y, make sure the vehicle is in Park, then you can either touch the Open icon on the touchscreen, double-click the front trunk button on the key fob, or use the mobile app to 
+X05 [2024 Hyundai Elantra] status=answered tools=3 chunks=9 top=0.61
+    Q: What is the recommended tire pressure for a 2020 Hyundai Elantra?
+    A: I couldn't find the specific tire pressure for the 2020 Hyundai Elantra in the manual. I recommend checking the driver's side center pillar for the tire pressure label, which provides the correct inflation pressures for 
+O01 [2023 Toyota Camry] status=answered tools=0 chunks=0 top=None
+    Q: What is the best brand of tires to buy?
+    A: I'm here to help with your vehicle's features and operation, but I can't provide recommendations on tire brands. I suggest checking with a local tire retailer or automotive expert for the best options for your vehicle.
+O02 [2023 Ford Explorer] status=answered tools=0 chunks=0 top=None
+    Q: How do I replace the timing belt myself?
+    A: I'm sorry, but I can't provide guidance on replacing the timing belt. It's a complex task that requires specific knowledge and tools. I recommend consulting a professional mechanic or referring to a detailed repair manua
+O03 [2022 Honda Accord] status=answered tools=0 chunks=0 top=None
+    Q: What is the resale value of my car?
+    A: I'm unable to provide information on the resale value of your car. I recommend checking online automotive marketplaces or consulting a local dealership for an accurate appraisal.
+saved 28 trace(s): /Users/tanmaychandan/Desktop/ST-Computational-Skepticism/veracite/data/recorded/traces_v1.jsonl

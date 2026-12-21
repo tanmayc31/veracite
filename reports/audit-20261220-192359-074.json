@@ -1,0 +1,58 @@
+{
+  "run_id": "20261220-192359-074",
+  "status": "OK",
+  "split": null,
+  "subject_check": "on",
+  "started_at": "2026-12-20T19:23:59-05:00",
+  "finished_at": "2026-12-20T19:23:59-05:00",
+  "veracite_version": "0.1.0",
+  "command": "veracite check data/recorded/traces_v1.jsonl",
+  "git_commit": "7a47d77",
+  "git_uncommitted_changes": true,
+  "input": {
+    "path": "data/recorded/traces_v1.jsonl",
+    "traces": 28,
+    "sha256_12": "b60c3fb9e901"
+  },
+  "judge": {
+    "mode": "recorded",
+    "prompt_version": "v2",
+    "cache": "data/recorded/judge_cache.jsonl",
+    "cache_records_before": 95,
+    "cache_records_after": 95
+  },
+  "gates": [
+    {
+      "gate": "G1 input contract",
+      "passed": true,
+      "detail": "28 traces, all required fields present"
+    },
+    {
+      "gate": "G3 output contract",
+      "passed": true,
+      "detail": "53 claims, every verdict in the allowed set"
+    }
+  ],
+  "cited_answers": 20,
+  "answers_without_citation": 8,
+  "claims": 53,
+  "filler_sentences_skipped": 1,
+  "verdicts": {
+    "supported": 34,
+    "partial": 3,
+    "found_elsewhere": 5,
+    "unsupported": 9,
+    "wrong_vehicle": 2
+  },
+  "failure_types": {
+    "right vehicle, unsupported (scope)": 3,
+    "citation points to the wrong page": 5,
+    "right vehicle, unsupported": 9,
+    "wrong vehicle": 2
+  },
+  "judge_answer_sources": {
+    "recorded": 51,
+    "not judged": 2
+  },
+  "verdicts_file": "output/verdicts.jsonl"
+}

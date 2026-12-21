@@ -1,0 +1,41 @@
+claim_id,label,note
+N01-c1,supported,"first read: supported, but p 302, regarding dynamic radar"
+N01-c3,supported,"p 312, not 290 and 302"
+N02-c1,supported,"p586; 587 is extra info, not harming"
+N02-c2,supported,"answer quality: question didn't mention the spare tire, it only asked the recommended tire pressure"
+N02-c3,supported,
+N03-c1,supported,"page 528 is perfect, page 529 is unnecessary"
+N03-c2,supported,page 529 unnecessary but no problem
+N04-c1,supported,
+N05-c1,supported,
+N06-c1,supported,
+N06-c3,supported,"answer quality: more info should be given, like if the light stays on even after inflating, have the vehicle checked by a dealer"
+N07-c1,supported,
+N07-c2,supported,"first read: not supported, the question was how to turn on the defroster, not whether it turns off automatically"
+N08-c1,supported,
+N09-c1,supported,
+N10-c1,supported,"unsure: confused but supported I guess; no proper towing answer, maybe not in the manual; it mentions page 305, which should be retrieved and checked"
+N11-c1,supported,"first read: partial, confusing answer; the page has the full instructions"
+N11-c2,not_a_claim,splitter fragment: 'Steps: 1.'
+N11-c4,not_a_claim,splitter fragment: '2.'
+N11-c5,supported,"first read: partial, not the full information"
+N11-c6,not_a_claim,splitter fragment: '3.'
+N11-c7,not_supported,"page says scroll to, not select"
+N11-c8,supported,
+N12-c1,supported,"first read: not enough information, not on page"
+N12-c2,supported,first read: claim is correct but page information is partial
+N13-c1,supported,"first read: partial claim, page 369 has the full info"
+N13-c3,supported,first read: same as N13-c1
+N13-c4,supported,first read: same as N13-c1
+N14-c1,supported,"answer quality: incomplete claim, the rest is in N14-c2"
+N14-c2,found_elsewhere,p.86; doesn't state what to do if the light comes on even after the oil is restored
+N16-c1,not_supported,"first read: supported, but partial"
+N16-c2,supported,the rest of N16-c1 is here
+N18-c1,supported,
+N18-c2,supported,answer quality: the remaining half of N18-c1 is here
+N19-c2,not_supported,passage on p.206 says to check p.199 and the vehicle placard / tire inflation pressure label
+N20-c1,found_elsewhere,"p.115; first read: partial, passage says Autosteer (lane keeping), not full Autopilot"
+N20-c2,supported,first read: partial info
+N20-c4,supported,first read: partial
+X04-c1,wrong_vehicle,question about a Model Y asked in a Model 3 session
+X04-c2,wrong_vehicle,"same, the remaining half of the wrong-vehicle answer"

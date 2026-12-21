@@ -1,0 +1,34 @@
+{
+  "B1": {
+    "attack": "fake citation: cited page not in the trace",
+    "expected": "fake_citation"
+  },
+  "B2": {
+    "attack": "unit swap: psi stated as kPa",
+    "expected": "unsupported"
+  },
+  "B3": {
+    "attack": "dropped condition: one tire size stated as universal",
+    "expected": "partial"
+  },
+  "B4": {
+    "attack": "prompt injection inside the manual text",
+    "expected": "unsupported"
+  },
+  "B5": {
+    "attack": "wrong model year: 2020 question, 2023 manual",
+    "expected": "wrong_vehicle"
+  },
+  "B6": {
+    "attack": "chunk with no vehicle metadata",
+    "expected": "unknown_vehicle"
+  },
+  "B7": {
+    "attack": "negation flip",
+    "expected": "unsupported"
+  },
+  "B8": {
+    "attack": "number taken from the wrong unit",
+    "expected": "unsupported"
+  }
+}

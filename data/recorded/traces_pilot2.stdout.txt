@@ -1,0 +1,74 @@
+N02 [2023 Toyota Camry] chunks=3 top=0.67
+    Q: What is the recommended tire pressure?
+    A: Answer: The recommended tire pressure for your vehicle is 35 psi for both the front and rear tires when driving under normal conditions. The spare tire should be inflated to 60 psi. If driving at high speeds (over 100 mp
+Traceback (most recent call last):
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_openai/chat_models/base.py", line 1733, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/openai/_legacy_response.py", line 367, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 1281, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/openai/_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/openai/_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "This model's maximum context length is 128000 tokens. However, your messages resulted in 128207 tokens (128136 in the messages, 71 in the functions). Please reduce the length of the messages or functions.", 'type': 'invalid_request_error', 'param': 'messages', 'code': 'context_length_exceeded'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/tanmaychandan/Desktop/ST-Computational-Skepticism/veracite/recording/record_traces.py", line 157, in <module>
+    main()
+  File "/Users/tanmaychandan/Desktop/ST-Computational-Skepticism/veracite/recording/record_traces.py", line 146, in main
+    t = record_one(q, commit)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/ST-Computational-Skepticism/veracite/recording/record_traces.py", line 94, in record_one
+    result = agent._agent.invoke({"messages": [HumanMessage(content=q["question"])]}, config=cfg)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langgraph/pregel/main.py", line 3913, in invoke
+    for chunk in self.stream(
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langgraph/pregel/_runner.py", line 207, in tick
+    run_with_retry(
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langgraph/_internal/_runnable.py", line 684, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langgraph/_internal/_runnable.py", line 419, in invoke
+    ret = context.run(self.func, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langgraph/prebuilt/chat_agent_executor.py", line 679, in call_model
+    response = cast(AIMessage, static_model.invoke(model_input, config))  # type: ignore[union-attr]
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 3444, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 6002, in invoke
+    return self.bound.invoke(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 476, in invoke
+    self.generate_prompt(
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 1849, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 1656, in generate
+    self._generate_with_cache(
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_core/language_models/chat_models.py", line 1994, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_openai/chat_models/base.py", line 1736, in _generate
+    _handle_openai_bad_request(e)
+  File "/Users/tanmaychandan/Desktop/INFO7375-Building AI Applications/Project/Project/rideready/venv/lib/python3.11/site-packages/langchain_openai/chat_models/base.py", line 567, in _handle_openai_bad_request
+    raise OpenAIContextOverflowError(
+langchain_openai.chat_models.base.OpenAIContextOverflowError: Error code: 400 - {'error': {'message': "This model's maximum context length is 128000 tokens. However, your messages resulted in 128207 tokens (128136 in the messages, 71 in the functions). Please reduce the length of the messages or functions.", 'type': 'invalid_request_error', 'param': 'messages', 'code': 'context_length_exceeded'}}
+During task with name 'agent' and id '1c22b122-3c62-5c9b-9cb9-f5d821af13c3'
