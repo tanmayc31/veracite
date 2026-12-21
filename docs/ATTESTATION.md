@@ -53,4 +53,4 @@ Labels: **record** (a stored file), **script-output** (computed by a script in t
 
 The tool does not certify itself. I checked this table against the repository.
 
-Signed: ______________________  Date: ______________
+Signed: Tanmay Chandan  Date: 2026-12-21 (signed after the final commit 2b58d42; the signature line had not been saved)
