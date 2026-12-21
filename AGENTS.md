@@ -32,7 +32,7 @@ Each gate has a failure path. A gate without one is decoration.
 
 | Tool | Purpose | Model? |
 |---|---|---|
-| `veracite check <traces> [--judge recorded/live] [--split dev/heldout]` | full pipeline; writes verdicts, an audit and a RUN_LOG entry | live only |
+| `veracite check <traces> [--judge recorded/live] [--split dev/heldout] [--no-subject-check]` | full pipeline; writes verdicts, an audit and a RUN_LOG entry. `--no-subject-check` skips the vehicle rule for apps without year/make/model metadata (recorded as `skipped`) | live only |
 | `veracite show [--id N02] [--verdict wrong_vehicle]` | claim and cited passage side by side | no |
 | `scripts/accuracy_report.py` | held-out accuracy vs human labels and the similarity baseline | no |
 | `scripts/ethics_gate.py` | privacy + honesty gate | no |

@@ -4,6 +4,25 @@
 
 **Headline result (held-out, n = 37 claims, labeled blind by a human):** Veracite caught 5 of 7 human-labeled failures; RideReady's own similarity rule caught 0 of 7. Cost: 7 false alarms on 30 supported claims, and 2 failures passed as supported. Details: `reports/accuracy_heldout.md`.
 
+## How it works
+
+~~~mermaid
+flowchart LR
+  A[Trace: question, vehicle, retrieved pages, answer] --> B[Claim splitter]
+  B --> C[Citation check: was the cited page retrieved?]
+  C --> D[Vehicle check: same make, model, year? no model]
+  D -->|mismatch| W[wrong_vehicle]
+  D -->|match| E[Judge: claude -p, quote verified against the page]
+  E --> F{supported?}
+  F -->|yes| S[supported]
+  F -->|condition dropped| P[partial]
+  F -->|no| G[Search other retrieved pages]
+  G -->|found| X[found_elsewhere + page]
+  G -->|not found| U[unsupported / fake_citation]
+~~~
+
+Other RAG apps: export traces in the format in `docs/TRACE_FORMAT.md` and add `--no-subject-check` if your chunks have no vehicle metadata.
+
 ## 1. How to run it
 
 ### Install

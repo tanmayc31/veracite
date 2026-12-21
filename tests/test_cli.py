@@ -68,3 +68,10 @@ def test_split_dev_checks_only_the_13_dev_claims(tmp_path):
 def test_missing_split_file_stops_at_g1(tmp_path):
     code, audit = run_check(tmp_path, TRACES, "--split", "dev", "--split-file", str(tmp_path / "nope.json"))
     assert code == 2 and audit["status"].startswith("STOPPED at G1")
+
+
+def test_two_quick_runs_keep_two_audit_files(tmp_path):
+    for _ in range(2):
+        main(["check", str(TRACES), "--cache", str(tmp_path / "c.jsonl"), "--out", str(tmp_path / "v.jsonl"),
+              "--reports", str(tmp_path / "reports"), "--run-log", str(tmp_path / "RUN_LOG.md")])
+    assert len(list((tmp_path / "reports").glob("audit-*.json"))) == 2

@@ -114,3 +114,37 @@ One entry per run, written by `veracite check`. Newest last.
 - PASS P4 no tracked file over 5 MB: none
 - PASS H1 accuracy report reproduces exactly from committed data: byte-identical after rerun
 - PASS H2 no placeholders in docs: none
+
+## 20261220-192146-654 — veracite check (OK)
+- Command: `veracite check data/recorded/traces_v1.jsonl`
+- Commit: 1f97c20 (uncommitted changes: yes)
+- Input: data/recorded/traces_v1.jsonl (sha256 b60c3fb9e901, 28 traces)
+- Split: all claims
+- Judge: recorded, prompt v2, cache data/recorded/judge_cache.jsonl (95 -> 95 records)
+- Gates: G1 input contract PASS (28 traces, all required fields present); G3 output contract PASS (53 claims, every verdict in the allowed set)
+- Claims: 53 from 20 cited answers; 8 answers with no citation; 1 filler sentences skipped
+- Verdicts: found_elsewhere 5, partial 3, supported 34, unsupported 9, wrong_vehicle 2
+- Failure types: citation points to the wrong page 5, right vehicle, unsupported 9, right vehicle, unsupported (scope) 3, wrong vehicle 2
+- Judge answers: not judged 2, recorded 51
+- Audit: reports/audit-20261220-192146-654.json
+
+## 20261220-192146-716 — veracite check (OK)
+- Command: `veracite check data/recorded/traces_v1.jsonl`
+- Commit: 1f97c20 (uncommitted changes: yes)
+- Input: data/recorded/traces_v1.jsonl (sha256 b60c3fb9e901, 28 traces)
+- Split: all claims
+- Judge: recorded, prompt v2, cache data/recorded/judge_cache.jsonl (95 -> 95 records)
+- Gates: G1 input contract PASS (28 traces, all required fields present); G3 output contract PASS (53 claims, every verdict in the allowed set)
+- Claims: 53 from 20 cited answers; 8 answers with no citation; 1 filler sentences skipped
+- Verdicts: found_elsewhere 5, partial 3, supported 34, unsupported 9, wrong_vehicle 2
+- Failure types: citation points to the wrong page 5, right vehicle, unsupported 9, right vehicle, unsupported (scope) 3, wrong vehicle 2
+- Judge answers: not judged 2, recorded 51
+- Audit: reports/audit-20261220-192146-716.json
+
+## 2026-12-20T19:22:21-05:00 — ethics gate (PASS)
+- PASS P1 no secrets in tracked files: 66 files scanned
+- PASS P2 no secrets in git history: 32 commits scanned
+- PASS P3 no .env / .pkl / .pdf tracked: none tracked
+- PASS P4 no tracked file over 5 MB: none
+- PASS H1 accuracy report reproduces exactly from committed data: byte-identical after rerun
+- PASS H2 no placeholders in docs: none

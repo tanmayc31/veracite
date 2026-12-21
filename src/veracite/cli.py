@@ -112,7 +112,7 @@ def _count_lines(path) -> int:
 
 def cmd_check(a, argv) -> int:
     started = _now()
-    run_id = started.strftime("%Y%m%d-%H%M%S")
+    run_id = started.strftime("%Y%m%d-%H%M%S-") + f"{started.microsecond // 1000:03d}"  # ms: runs in the same second must not overwrite each other
     traces, problems = load_traces(a.traces)
     gates = [_gate("G1 input contract", not problems,
                    "; ".join(problems) if problems else f"{len(traces)} traces, all required fields present")]
@@ -142,7 +142,7 @@ def cmd_check(a, argv) -> int:
             for c in claims:
                 if wanted is not None and c.id not in wanted:
                     continue
-                v = check_claim(c, t, judge)
+                v = check_claim(c, t, judge, subject_check=not a.no_subject_check)
                 rows.append(v.to_dict())
                 if a.judge == "live":
                     print(f"  {len(rows):>3} {v.claim_id:<8} {v.verdict}", flush=True)
@@ -158,6 +158,7 @@ def cmd_check(a, argv) -> int:
     status = "OK" if passed else ("STOPPED at " + next(g["gate"] for g in gates if not g["passed"]))
     audit = {
         "run_id": run_id, "status": status, "split": a.split,
+        "subject_check": "off" if a.no_subject_check else "on",
         "started_at": started.isoformat(timespec="seconds"),
         "finished_at": _now().isoformat(timespec="seconds"),
         "veracite_version": __version__,
@@ -292,6 +293,8 @@ def main(argv=None) -> int:
     c.add_argument("--timeout", type=float, default=90)
     c.add_argument("--split", choices=["dev", "heldout"], help="check only this part of the frozen split")
     c.add_argument("--split-file", default="data/eval/split.json")
+    c.add_argument("--no-subject-check", action="store_true",
+                   help="skip the vehicle rule, for RAG apps whose chunks have no year/make/model")
 
     s = sub.add_parser("show", help="claim and cited passage side by side")
     s.add_argument("verdicts", nargs="?", default="output/verdicts.jsonl")

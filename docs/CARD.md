@@ -29,6 +29,7 @@ Python 3.10+, `pytest` for tests. The live judge needs Claude Code signed in (`c
     .venv/bin/python scripts/ethics_gate.py                     # privacy + honesty gate; must PASS first
     .venv/bin/veracite check data/recorded/traces_v1.jsonl      # no model: replays recorded judge answers
     .venv/bin/veracite check FILE --judge live --split dev      # live claude -p; dev claims only
+    .venv/bin/veracite check FILE --no-subject-check            # any RAG app: skip the vehicle rule (format: docs/TRACE_FORMAT.md)
     .venv/bin/veracite show --id N06                            # claim vs passage, facts line, judge quote
     .venv/bin/python scripts/accuracy_report.py                 # held-out: human labels vs Veracite vs baseline
 
@@ -51,3 +52,4 @@ Per claim: citation status, vehicle check with reason, judge label with quote, v
 | 9 | Wrong-vehicle evidence is thin | the pass-line item rests on 2 real claims from one answer and is rule-enforced | n in the report | X04 |
 | 10 | One citation per answer | the app cites one page for facts drawn from several | `found_elsewhere` verdicts | N06-c2, N06-c4, N20-c3 |
 | 11 | Upstream loops and cost | the app can loop on a question until it overflows | recorder guard (10 tool calls) | one question cost about $1.31 and 282 requests; screenshot in docs/evidence |
+| 12 | Subject check turned off | with `--no-subject-check`, a wrong-subject citation is no longer caught by rule; only the judge stands between it and `supported` | `subject_check: skipped` in every verdict and `"subject_check": "off"` in the audit | flag added for non-car apps |

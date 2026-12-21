@@ -98,7 +98,7 @@ def _label(chunks: list[dict]) -> str:
     return v.label() if v else "unknown"
 
 
-def check_claim(claim: Claim, trace: dict, judge) -> ClaimVerdict:
+def check_claim(claim: Claim, trace: dict, judge, subject_check: bool = True) -> ClaimVerdict:
     retrieved = trace.get("retrieved") or []
     subject, how = subject_of(trace.get("question"), trace.get("vehicle"))
     status, checks = resolve(trace.get("answer"), retrieved)
@@ -122,7 +122,7 @@ def check_claim(claim: Claim, trace: dict, judge) -> ClaimVerdict:
 
     # Rules 1-2: vehicle, on the cited chunks (or, for an invalid citation, on what was retrieved)
     if cited_chunks:
-        results = [check_subject(subject, ch) for ch in cited_chunks]
+        results = [check_subject(subject, ch) for ch in cited_chunks] if subject_check else []
         verdicts = {r[0] for r in results}
         if "mismatch" in verdicts:
             v.subject_check, v.subject_reason = "mismatch", next(r[1] for r in results if r[0] == "mismatch")
@@ -132,7 +132,10 @@ def check_claim(claim: Claim, trace: dict, judge) -> ClaimVerdict:
             v.subject_check, v.subject_reason = "unknown", next(r[1] for r in results if r[0] == "unknown")
             v.verdict = "unknown_vehicle"
             return _finish(v)
-        v.subject_check, v.subject_reason = "match", results[0][1]
+        if subject_check:
+            v.subject_check, v.subject_reason = "match", results[0][1]
+        else:
+            v.subject_check, v.subject_reason = "skipped", "subject check turned off (--no-subject-check)"
 
         # Rules 3-6: judge the claim against the cited passage
         try:
@@ -157,7 +160,7 @@ def check_claim(claim: Claim, trace: dict, judge) -> ClaimVerdict:
         v.notes.append("cited page(s) not in the trace")
 
     # Rule 7: not supported where cited -> look on the other retrieved pages
-    page = _search_elsewhere(claim, subject, retrieved, set(cited_pages), judge, v)
+    page = _search_elsewhere(claim, subject, retrieved, set(cited_pages), judge, v, subject_check)
     if page:
         v.found_elsewhere_page, v.verdict = page, "found_elsewhere"
     elif citation == "invalid":
@@ -167,11 +170,11 @@ def check_claim(claim: Claim, trace: dict, judge) -> ClaimVerdict:
     return _finish(v)
 
 
-def _search_elsewhere(claim, subject, retrieved, cited, judge, v) -> str | None:
+def _search_elsewhere(claim, subject, retrieved, cited, judge, v, subject_check=True) -> str | None:
     by_page: dict[str, list] = {}
     for ch in retrieved:
         p = norm_page(ch.get("page"))
-        if p not in cited and check_subject(subject, ch)[0] == "match":
+        if p not in cited and (not subject_check or check_subject(subject, ch)[0] == "match"):
             by_page.setdefault(p, []).append(ch)
     for p, chunks in by_page.items():
         try:
